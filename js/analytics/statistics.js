@@ -10,6 +10,10 @@ const Statistics = (() => {
     [120, 1.98],
   ];
   const T_CRITICAL_LARGE_SAMPLE = 1.96;
+  // Модифицированный z-score (Iglewicz и Hoaglin, 1993): считается от медианы и медианного
+  // абсолютного отклонения, поэтому сам выброс почти не сдвигает «норму» — в отличие от
+  // обычного z-score, который на 5–6 точках почти никогда не превышает 2.
+  const MAD_SCALE = 0.6745;
 
   function getMean(values) {
     if (values.length === 0) {
@@ -83,5 +87,29 @@ const Statistics = (() => {
     return covariance / Math.sqrt(varianceX * varianceY);
   }
 
-  return { getMean, getStandardDeviation, getWelchInterval, getPearsonCorrelation };
+  function getMedian(values) {
+    if (values.length === 0) {
+      return null;
+    }
+    const sorted = [...values].sort((first, second) => first - second);
+    const middle = Math.floor(sorted.length / 2);
+    const isEvenCount = sorted.length % 2 === 0;
+    return isEvenCount ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
+  }
+
+  /** Модифицированные z-оценки по порядку values; null, если разброса нет совсем. */
+  function getModifiedZScores(values) {
+    const median = getMedian(values);
+    const deviations = values.map((value) => Math.abs(value - median));
+    const medianDeviation = getMedian(deviations);
+    if (!medianDeviation) {
+      return null;
+    }
+    return values.map((value) => (MAD_SCALE * (value - median)) / medianDeviation);
+  }
+
+  return {
+    getMean, getStandardDeviation, getWelchInterval, getPearsonCorrelation, getMedian,
+    getModifiedZScores,
+  };
 })();

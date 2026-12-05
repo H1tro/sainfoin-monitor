@@ -1,7 +1,9 @@
-// Раздел «Сравнение участков»: таблица описательной статистики, оценки эффекта
-// для выбранного показателя и история сохранённых анализов.
+// Раздел «Сравнение участков»: таблица описательной статистики, динамика по датам,
+// показатель в разную погоду, оценки эффекта и история сохранённых анализов.
 const ComparisonPage = (() => {
   const PLOT_ORDER = Object.keys(Domain.PLOT_TYPES);
+  // Среднее по одной-двум записям легко принять за закономерность — помечаем такие ячейки.
+  const MIN_RECORDS_PER_CELL = 3;
   let lastResults = [];
 
   function getSelectedMetric() {
@@ -27,6 +29,57 @@ const ComparisonPage = (() => {
         <tbody>${rows}</tbody>
       </table>
       <p class="small-note">${Domain.METRICS[metric].label}. ${Ui.sourceBadge(observations)}</p>`;
+  }
+
+  function renderTrend(observations, metric) {
+    const container = document.getElementById('comparison-trend');
+    const series = TrendChart.getPlotSeries(observations, metric);
+    const pointCount = series.reduce((total, { points }) => total + points.length, 0);
+    if (pointCount === 0) {
+      container.innerHTML = '<p class="small-note">Нет записей с этим показателем.</p>';
+      return;
+    }
+    const legend = series.map(({ plot }) =>
+      `<li><span style="background:${plot.accent}"></span>${plot.shortTitle}</li>`).join('');
+    container.innerHTML = `${TrendChart.render(series, {
+      ariaLabel: `${Domain.METRICS[metric].label} по датам на трёх участках`,
+    })}<ul class="legend">${legend}</ul>
+      <p class="small-note">${Ui.sourceBadge(observations)} Точка — среднее участка за день.
+        Рост или спад во времени может быть связан с фазой цветения и погодой, а не с
+        пасекой.</p>`;
+  }
+
+  function renderConditionCell(observations, plotType, weather, metric) {
+    const values = observations
+      .filter((item) => item.plotType === plotType && item.weather === weather)
+      .map((item) => item[metric])
+      .filter(Number.isFinite);
+    if (values.length === 0) {
+      return '<td class="number">—</td>';
+    }
+    const isFewRecords = values.length < MIN_RECORDS_PER_CELL;
+    const cellAttributes = isFewRecords ? ' class="number is-uncertain" title="Мало записей"' :
+      ' class="number"';
+    return `<td${cellAttributes}>${Format.formatNumber(Statistics.getMean(values))}
+      <small>n=${values.length}</small></td>`;
+  }
+
+  function renderConditions(observations, metric) {
+    const weatherTypes = Object.keys(Domain.WEATHER_LABELS);
+    const header = weatherTypes.map((weather) =>
+      `<th>${Domain.WEATHER_LABELS[weather]}</th>`).join('');
+    const rows = PLOT_ORDER.map((plotType) => {
+      const cells = weatherTypes.map((weather) =>
+        renderConditionCell(observations, plotType, weather, metric)).join('');
+      return `<tr><td>${Domain.PLOT_TYPES[plotType].shortTitle}</td>${cells}</tr>`;
+    }).join('');
+    document.getElementById('comparison-conditions').innerHTML = `
+      <table class="records-table conditions-table">
+        <thead><tr><th>Участок</th>${header}</tr></thead><tbody>${rows}</tbody>
+      </table>
+      <p class="small-note">${Domain.METRICS[metric].label}: среднее и число записей.
+        Погода — отметка наблюдателя в день учёта, не данные метеостанции. Серым — меньше
+        ${MIN_RECORDS_PER_CELL} записей, по ним выводы делать рано.</p>`;
   }
 
   function renderEffectCard(result, observations) {
@@ -89,6 +142,8 @@ const ComparisonPage = (() => {
   function render(observations) {
     const metric = getSelectedMetric();
     renderStatsTable(observations, metric);
+    renderTrend(observations, metric);
+    renderConditions(observations, metric);
     renderEffects(observations, metric);
   }
 

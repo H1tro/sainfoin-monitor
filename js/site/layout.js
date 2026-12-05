@@ -1,33 +1,39 @@
-// Общая шапка и подвал публичных страниц. Одна разметка на 10 страниц вместо копий,
+// Общая шапка и подвал публичных страниц. Одна разметка на все страницы вместо копий,
 // без сборки и без fetch, чтобы сайт открывался и с file://.
 const SiteLayout = (() => {
   const NAV_LINKS = [
-    { href: 'product.html', label: 'Продукт' },
+    { href: 'product.html', label: 'Платформа' },
     { href: 'technology.html', label: 'AI-технологии' },
-    { href: 'how-it-works.html', label: 'Как работает' },
-    { href: 'farmers.html', label: 'Фермерам' },
-    { href: 'beekeepers.html', label: 'Пасечникам' },
     { href: 'research.html', label: 'Исследование' },
-    { href: 'pricing.html', label: 'Цены' },
   ];
+  const SOLUTION_LINKS = [
+    { href: 'farmers.html', label: 'Фермерам', hint: 'Окупятся ли ульи у семенного участка' },
+    { href: 'beekeepers.html', label: 'Пасечникам', hint: 'Стоянки и данные о пользе пчёл' },
+    { href: 'research.html', label: 'Исследователям', hint: 'Единый протокол и данные' },
+  ];
+  const PRICING_LINK = { href: 'pricing.html', label: 'Цены' };
+  // Порог прокрутки, после которого у шапки появляется нижняя линия.
+  const SCROLLED_OFFSET_PX = 8;
 
   const FOOTER_COLUMNS = [
     { title: 'Продукт', links: [
-      { href: 'product.html', label: 'Модули платформы' },
+      { href: 'product.html', label: 'Платформа' },
       { href: 'technology.html', label: 'AI-технологии' },
       { href: 'how-it-works.html', label: 'Как работает' },
       { href: 'pricing.html', label: 'Цены' },
       { href: 'app.html#overview', label: 'Демо-кабинет' },
     ] },
-    { title: 'Решения', links: [
-      { href: 'farmers.html', label: 'Фермерам' },
-      { href: 'beekeepers.html', label: 'Пасечникам' },
-      { href: 'research.html', label: 'Исследовательским организациям' },
+    { title: 'Решения', links: SOLUTION_LINKS },
+    { title: 'Исследование', links: [
+      { href: 'research.html', label: 'Гипотеза и методика' },
+      { href: 'research.html#sources', label: 'Источники' },
+      { href: 'research.html#limits', label: 'Ограничения' },
     ] },
     { title: 'Компания', links: [
       { href: 'about.html', label: 'О нас' },
-      { href: 'research.html#sources', label: 'Источники' },
-      { href: 'contact.html', label: 'Контакты и заявка' },
+      { href: 'contact.html', label: 'Контакты' },
+      { href: 'privacy.html', label: 'Конфиденциальность' },
+      { href: 'https://github.com/H1tro/sainfoin-monitor', label: 'GitHub', isExternal: true },
     ] },
   ];
 
@@ -41,25 +47,35 @@ const SiteLayout = (() => {
     return `<a href="${href}"${current}>${label}</a>`;
   }
 
+  function renderSolutionsMenu() {
+    const items = SOLUTION_LINKS.map(({ href, label, hint }) =>
+      `<a href="${href}">${label}<small>${hint}</small></a>`).join('');
+    return `<div class="nav-group">
+      <button type="button" aria-expanded="false" aria-controls="nav-solutions">Решения</button>
+      <div class="nav-menu" id="nav-solutions">${items}</div>
+    </div>`;
+  }
+
   function renderHeader(header) {
     const currentPage = getCurrentPage();
     header.innerHTML = `
       <div class="container site-header-inner">
-        <a class="logo" href="index.html">
-          <img src="img/logo.svg" alt="">
-          <span>Sainfoin AI<small>Аналитика опыления и семян</small></span>
-        </a>
+        <a class="logo" href="index.html"><img src="img/logo.svg" alt="">SAINFOIN AI</a>
         <button class="menu-button" type="button" aria-expanded="false"
                 aria-controls="site-nav">Меню</button>
         <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
           ${NAV_LINKS.map((link) => renderNavLink(link, currentPage)).join('')}
+          ${renderSolutionsMenu()}
+          ${renderNavLink(PRICING_LINK, currentPage)}
         </nav>
         <div class="site-actions">
-          <a class="button button-ghost" href="app.html#overview">Открыть демо</a>
-          <a class="button button-primary" href="contact.html">Заявка на пилот</a>
+          <a class="link-quiet" href="app.html#overview">Войти в демо</a>
+          <a class="button button-primary" href="contact.html">Начать</a>
         </div>
       </div>`;
     bindMobileMenu(header);
+    bindSolutionsMenu(header);
+    bindScrollState(header);
   }
 
   function bindMobileMenu(header) {
@@ -70,7 +86,8 @@ const SiteLayout = (() => {
       menuButton.textContent = isOpen ? 'Закрыть' : 'Меню';
     };
     menuButton.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
-    header.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    header.querySelectorAll('a').forEach((link) =>
+      link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         setOpen(false);
@@ -78,9 +95,42 @@ const SiteLayout = (() => {
     });
   }
 
+  // Меню «Решения» открывается по клику и по наведению, закрывается кликом мимо и по Esc.
+  function bindSolutionsMenu(header) {
+    const group = header.querySelector('.nav-group');
+    const button = group.querySelector('button');
+    const setOpen = (isOpen) => {
+      group.classList.toggle('is-open', isOpen);
+      button.setAttribute('aria-expanded', String(isOpen));
+    };
+    button.addEventListener('click', () => setOpen(!group.classList.contains('is-open')));
+    group.addEventListener('mouseenter', () => setOpen(true));
+    group.addEventListener('mouseleave', () => setOpen(false));
+    document.addEventListener('click', (event) => {
+      if (!group.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
+  function bindScrollState(header) {
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > SCROLLED_OFFSET_PX);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  function renderFooterLink({ href, label, isExternal }) {
+    const externalAttributes = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<li><a href="${href}"${externalAttributes}>${label}</a></li>`;
+  }
+
   function renderFooterColumn({ title, links }) {
-    const items = links.map(({ href, label }) => `<li><a href="${href}">${label}</a></li>`);
-    return `<div><h3>${title}</h3><ul>${items.join('')}</ul></div>`;
+    return `<div><h3>${title}</h3><ul>${links.map(renderFooterLink).join('')}</ul></div>`;
   }
 
   function renderFooter(footer) {
@@ -88,17 +138,16 @@ const SiteLayout = (() => {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <span class="logo-plate"><img src="img/logo.svg" alt="" width="36" height="36"></span>
-            <p><strong class="footer-brand">Sainfoin AI</strong> — аналитика опыления и
-              семеноводства эспарцета. Мёд — пасечнику, семена — фермеру, данные — всем.</p>
-            <p>Основатель и автор идеи — Бакытов Адильхан.<br>
-              Продукт и техническая часть — Суйумбеков Амантай.</p>
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="">SAINFOIN AI</a>
+            <p>Аналитика опыления и семеноводства эспарцета.<br>
+              Мёд — пасечнику, семена — фермеру, данные — всем.</p>
           </div>
           ${FOOTER_COLUMNS.map(renderFooterColumn).join('')}
         </div>
-        <p class="footer-bottom">Прототип. Полевых данных пока нет: первый пилот — цветение
-          эспарцета 2027 года. Все цифры на сайте помечены: измерено, демо, оценка, модель
-          или гипотеза.</p>
+        <div class="footer-bottom">
+          <span>Прототип. Полевых данных пока нет: первый пилот — цветение эспарцета 2027 года.</span>
+          <span>Бакытов Адильхан · Суйумбеков Амантай</span>
+        </div>
       </div>`;
   }
 

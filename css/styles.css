@@ -1,32 +1,37 @@
 /* Общие токены и компоненты инструментов (формы, таблицы, графики, симуляция).
    Оболочки сайта и приложения — в site.css и app.css. */
 :root {
-  --color-green-900: #173d2e;
-  --color-green-700: #1f5a41;
-  --color-green-500: #3f7d58;
-  --color-green-100: #e6efe8;
-  --color-gold-600: #a87512;
+  /* Палитра «природа + наука»: светлый фон, тёмно-зелёный — только для главного. */
+  --color-green-900: #17251c;
+  --color-green-700: #244c35;
+  --color-green-500: #7d9d69;
+  --color-green-100: #e6eddf;
+  --color-gold-600: #9a6c14;
   --color-gold-400: #e2ad3b;
-  --color-gold-100: #fbf0d4;
+  --color-gold-100: #faf1dc;
   --color-sainfoin: #c4477a;
   --color-sainfoin-text: #a8346a;
   --color-control: #8a8f86;
-  --color-bg: #f5f6f2;
+  --color-bg: #f7f8f2;
   --color-surface: #ffffff;
-  --color-surface-muted: #f9faf7;
-  --color-text: #1b2620;
-  --color-text-muted: #56625b;
-  --color-border: #dfe3da;
-  --color-border-strong: #c9cfc3;
+  --color-surface-muted: #fbfcf8;
+  --color-text: #17251c;
+  /* #737B70 из брендбука даёт контраст 4,1:1 на фоне — мало для мелкого текста (AA 4,5:1),
+     поэтому для текста берём чуть темнее; #737B70 — для крупных подписей и линий. */
+  --color-text-muted: #5f675c;
+  --color-text-subtle: #737b70;
+  --color-border: #e4e8df;
+  --color-border-strong: #d2d8cb;
   --color-danger: #a33a2a;
   --color-danger-bg: #fbeae6;
-  --color-warning-bg: #fff6dc;
-  --color-info-bg: #e9f1f6;
+  --color-warning-bg: #fdf6e3;
+  --color-info-bg: #eef3f5;
 
-  --radius-small: 6px;
-  --radius-large: 10px;
-  --shadow-card: 0 1px 2px rgba(23, 61, 46, 0.05);
-  --shadow-raised: 0 8px 24px rgba(23, 61, 46, 0.10);
+  --radius-small: 8px;
+  --radius-large: 12px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --shadow-raised: 0 24px 60px -24px rgba(23, 37, 28, 0.22);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -35,8 +40,11 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 72px;
-  --content-width: 1180px;
-  --font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --space-9: 120px;
+  --content-width: 1200px;
+  --font-family: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial,
+    sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * { box-sizing: border-box; }
@@ -54,7 +62,9 @@ body {
 
 h1, h2, h3 {
   color: var(--color-green-900);
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   margin: 0 0 var(--space-3);
   text-wrap: balance;
 }
@@ -99,22 +109,32 @@ a { color: var(--color-green-700); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-small);
-  border: 2px solid transparent;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
 }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 .button-primary { background: var(--color-green-700); color: #fff; }
 .button-primary:hover:not(:disabled) { background: var(--color-green-900); }
-.button-secondary { background: var(--color-gold-400); color: var(--color-green-900); }
-.button-secondary:hover { background: var(--color-gold-600); color: #fff; }
-.button-ghost { background: transparent; border-color: var(--color-border);
+.button-secondary { background: var(--color-green-100); color: var(--color-green-900); }
+.button-secondary:hover:not(:disabled) { background: #d8e3ce; }
+.button-ghost { background: transparent; border-color: var(--color-border-strong);
   color: var(--color-green-900); }
-.button-ghost:hover { border-color: var(--color-green-500); }
+.button-ghost:hover:not(:disabled) { border-color: var(--color-green-900); }
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover:not(:disabled) { transform: none; }
+}
 
 /* ---------- Полевое сравнение ---------- */
 .plot-card { border-top: 6px solid var(--plot-accent, var(--color-green-500)); }
@@ -225,23 +245,58 @@ input:focus, select:focus { border-color: var(--color-green-500); }
 .vision-stage svg, .vision-stage img, .vision-stage video {
   display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain;
 }
-.vision-stage.is-marking { cursor: crosshair; }
-.marker-layer { position: absolute; inset: 0; pointer-events: none; }
-.user-marker {
+.media-frame { position: relative; width: 100%; }
+.box-layer { position: absolute; inset: 0; touch-action: none; }
+.box-layer.is-editing { cursor: crosshair; }
+.detect-frame {
   position: absolute;
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--color-gold-400);
-  border-radius: 50%;
-  background: rgba(23, 61, 46, 0.35);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
+  border: 2px solid var(--color-gold-400);
+  border-radius: 6px;
+  background: rgba(226, 173, 59, 0.08);
 }
-.counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3);
+.detect-frame.is-manual { border-color: #fff;
+  box-shadow: 0 0 0 2px var(--color-green-700); background: rgba(36, 76, 53, 0.12); }
+.detect-frame.is-draft { border-style: dashed; border-color: var(--color-green-700); }
+.detect-frame-label {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  margin-bottom: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-green-900);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.detect-frame-remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-danger);
+  font: 700 0.9rem/1 var(--font-family);
+  box-shadow: 0 1px 4px rgba(23, 37, 28, 0.3);
+  cursor: pointer;
+}
+/* На узком экране рамки мелкие: оставляем только номер, подробности есть в легенде. */
+@media (max-width: 760px) {
+  .detect-frame-details { display: none; }
+  .detect-frame-remove { width: 18px; height: 18px; top: -8px; right: -8px; font-size: 0.8rem; }
+}
+.vision-legend .legend-box { width: 14px; height: 12px; border-radius: 3px;
+  border: 2px solid var(--color-gold-400); }
+.vision-legend .legend-box.is-manual { border-color: var(--color-green-700); }
+.counter .counter-value-muted { color: var(--color-text-muted); font-size: 1rem; }
+.counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3);
   margin-top: var(--space-4); }
 .counter {
   display: grid;

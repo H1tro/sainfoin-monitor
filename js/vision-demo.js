@@ -1,13 +1,18 @@
-// Вкладка «Компьютерное зрение». Настоящей модели нет:
-// - для встроенных примеров отметки заданы заранее вручную (честный демо-режим);
-// - для фото пользователя автоматического подсчёта нет, объекты отмечаются кликами вручную.
+// Раздел «AI-зрение». Настоящей модели нет:
+// - для встроенных примеров рамки заданы заранее вручную (честный демо-режим);
+// - для фото пользователя автоматического подсчёта нет, рамки рисуются вручную.
+// В обоих случаях рамки можно поправить: дорисовать пропущенный объект или убрать лишний.
 const VisionDemo = (() => {
   const SCENE_WIDTH = 600;
   const SCENE_HEIGHT = 380;
   const MARKER_SIZE = 34;
+  // Рамка меньше этого размера (в % от кадра) считается кликом: ставим рамку по умолчанию.
+  const MIN_DRAG_PERCENT = 2;
+  const DEFAULT_BOX_PERCENT = 8;
+  const BOX_SOURCE = { demo: 'demo', manual: 'manual' };
 
   // Координаты объектов на нарисованных сценах. hiddenFromDemo — объект есть на картинке,
-  // но в демо-отметки намеренно не попал: показывает, зачем нужна ручная проверка.
+  // но в демо-разметку намеренно не попал: показывает, зачем нужна ручная проверка.
   const SAMPLES = {
     insects: {
       title: 'Пример: насекомые на цветах',
@@ -29,8 +34,16 @@ const VisionDemo = (() => {
   };
 
   const elements = {};
-  // Текущее состояние вкладки: что показано и сколько насчитано.
-  const state = { mode: 'none', sampleKey: null, autoCount: null, userMarkerCount: 0 };
+  // Текущее состояние раздела: что показано, какие рамки стоят, можно ли их править.
+  const state = {
+    mode: 'none',
+    sampleKey: null,
+    autoCount: null,
+    boxes: [],
+    initialBoxes: [],
+    isEditing: false,
+    draft: null,
+  };
 
   // ---------- Рисование сцен ----------
 
@@ -70,32 +83,158 @@ const VisionDemo = (() => {
       ${pods}`;
   }
 
-  function drawDemoMarkers(sample) {
-    const detected = sample.objects.filter((object) => !object.hiddenFromDemo);
-    return detected.map(({ x, y }, index) => {
-      const half = MARKER_SIZE / 2;
-      return `<rect x="${x - half}" y="${y - half}" width="${MARKER_SIZE}"
-          height="${MARKER_SIZE}" rx="6" fill="none" stroke="#173d2e" stroke-width="3"/>
-        <rect x="${x - half}" y="${y - half - 18}" width="26" height="18" rx="4"
-          fill="#173d2e"/>
-        <text x="${x - half + 13}" y="${y - half - 4}" text-anchor="middle" font-size="12"
-          font-weight="700" fill="#fff" font-family="sans-serif">${index + 1}</text>`;
-    }).join('');
-  }
-
-  function renderSampleScene(sampleKey, { withMarkers }) {
+  function createSceneElement(sampleKey) {
     const sample = SAMPLES[sampleKey];
     const scene = sampleKey === 'insects' ? drawInsectScene(sample) : drawPodScene(sample);
-    const markers = withMarkers ? drawDemoMarkers(sample) : '';
-    const badge = withMarkers
-      ? '<rect x="12" y="12" width="128" height="28" rx="6" fill="#e2ad3b"/>' +
-        '<text x="76" y="31" text-anchor="middle" font-size="14" font-weight="700" ' +
-        'fill="#173d2e" font-family="sans-serif">ДЕМО-АНАЛИЗ</text>'
-      : '';
+    const wrapper = document.createElement('div');
     // Сцены — статичная разметка без пользовательских данных, поэтому innerHTML безопасен.
-    elements.stage.innerHTML =
-      `<svg viewBox="0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}" role="img"
-        aria-label="${sample.title}">${scene}${markers}${badge}</svg>`;
+    wrapper.innerHTML = `<svg viewBox="0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}" role="img"
+      aria-label="${sample.title}">${scene}</svg>`;
+    return wrapper.firstElementChild;
+  }
+
+  // ---------- Кадр и слой рамок ----------
+
+  function showInStage(mediaElement) {
+    const frame = document.createElement('div');
+    frame.className = 'media-frame';
+    const boxLayer = document.createElement('div');
+    boxLayer.className = 'box-layer';
+    frame.append(mediaElement, boxLayer);
+    elements.stage.replaceChildren(frame);
+    elements.boxLayer = boxLayer;
+    bindBoxDrawing(boxLayer);
+  }
+
+  function getDemoBoxes(sample) {
+    const widthPercent = (MARKER_SIZE / SCENE_WIDTH) * 100;
+    const heightPercent = (MARKER_SIZE / SCENE_HEIGHT) * 100;
+    return sample.objects
+      .filter((object) => !object.hiddenFromDemo)
+      .map(({ x, y }) => ({
+        left: (x / SCENE_WIDTH) * 100 - widthPercent / 2,
+        top: (y / SCENE_HEIGHT) * 100 - heightPercent / 2,
+        width: widthPercent,
+        height: heightPercent,
+        source: BOX_SOURCE.demo,
+      }));
+  }
+
+  function getObjectLabel() {
+    return state.mode === 'sample' ? SAMPLES[state.sampleKey].objectLabel : 'объект';
+  }
+
+  function createBoxElement(box, index) {
+    const element = document.createElement('div');
+    element.className = `detect-frame is-${box.source}`;
+    element.style.left = `${box.left}%`;
+    element.style.top = `${box.top}%`;
+    element.style.width = `${box.width}%`;
+    element.style.height = `${box.height}%`;
+    const sourceLabel = box.source === BOX_SOURCE.demo ? 'демо' : 'вручную';
+    const label = document.createElement('span');
+    label.className = 'detect-frame-label';
+    const details = document.createElement('span');
+    details.className = 'detect-frame-details';
+    details.textContent = ` · ${getObjectLabel()} · ${sourceLabel}`;
+    label.append(String(index + 1), details);
+    element.append(label);
+    if (state.isEditing) {
+      element.append(createRemoveButton(index));
+    }
+    return element;
+  }
+
+  function createRemoveButton(index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'detect-frame-remove';
+    button.textContent = '×';
+    button.setAttribute('aria-label', `Убрать рамку ${index + 1}`);
+    // Не даём нажатию начать рисование новой рамки под кнопкой.
+    button.addEventListener('pointerdown', (event) => event.stopPropagation());
+    button.addEventListener('click', () => removeBox(index));
+    return button;
+  }
+
+  function renderBoxes() {
+    if (!elements.boxLayer) {
+      return;
+    }
+    elements.boxLayer.replaceChildren(...state.boxes.map(createBoxElement));
+    elements.boxLayer.classList.toggle('is-editing', state.isEditing);
+    if (state.isEditing) {
+      setManualCount(state.boxes.length);
+    }
+  }
+
+  function removeBox(index) {
+    state.boxes = state.boxes.filter((box, boxIndex) => boxIndex !== index);
+    renderBoxes();
+  }
+
+  // ---------- Рисование рамок мышью или пальцем ----------
+
+  function getPointerPercent(event, layer) {
+    const bounds = layer.getBoundingClientRect();
+    const clamp = (value) => Math.min(100, Math.max(0, value));
+    return {
+      x: clamp(((event.clientX - bounds.left) / bounds.width) * 100),
+      y: clamp(((event.clientY - bounds.top) / bounds.height) * 100),
+    };
+  }
+
+  function getDraftBox(start, end) {
+    return {
+      left: Math.min(start.x, end.x),
+      top: Math.min(start.y, end.y),
+      width: Math.abs(end.x - start.x),
+      height: Math.abs(end.y - start.y),
+      source: BOX_SOURCE.manual,
+    };
+  }
+
+  // Короткий клик без протягивания ставит рамку стандартного размера с центром в точке.
+  function getFinishedBox(start, end) {
+    const box = getDraftBox(start, end);
+    const isClick = box.width < MIN_DRAG_PERCENT && box.height < MIN_DRAG_PERCENT;
+    if (!isClick) {
+      return box;
+    }
+    const half = DEFAULT_BOX_PERCENT / 2;
+    return { left: start.x - half, top: start.y - half, width: DEFAULT_BOX_PERCENT,
+      height: DEFAULT_BOX_PERCENT, source: BOX_SOURCE.manual };
+  }
+
+  function bindBoxDrawing(layer) {
+    layer.addEventListener('pointerdown', (event) => {
+      if (!state.isEditing) {
+        return;
+      }
+      layer.setPointerCapture(event.pointerId);
+      const start = getPointerPercent(event, layer);
+      const element = document.createElement('div');
+      element.className = 'detect-frame is-draft';
+      layer.append(element);
+      state.draft = { start, element };
+    });
+    layer.addEventListener('pointermove', (event) => {
+      if (!state.draft) {
+        return;
+      }
+      const box = getDraftBox(state.draft.start, getPointerPercent(event, layer));
+      Object.assign(state.draft.element.style, { left: `${box.left}%`, top: `${box.top}%`,
+        width: `${box.width}%`, height: `${box.height}%` });
+    });
+    layer.addEventListener('pointerup', (event) => {
+      if (!state.draft) {
+        return;
+      }
+      const box = getFinishedBox(state.draft.start, getPointerPercent(event, layer));
+      state.draft = null;
+      state.boxes = [...state.boxes, box];
+      renderBoxes();
+    });
   }
 
   // ---------- Счётчики ----------
@@ -128,13 +267,21 @@ const VisionDemo = (() => {
     elements.status.classList.toggle('is-warning', isWarning);
   }
 
+  function setEditing(isEditing, { initialBoxes }) {
+    state.isEditing = isEditing;
+    state.initialBoxes = initialBoxes;
+    state.boxes = [...initialBoxes];
+    elements.manualTools.hidden = !isEditing;
+    elements.stage.classList.toggle('is-marking', isEditing);
+    renderBoxes();
+  }
+
   function resetResult() {
     setAutoCount(null);
     setManualCount(null);
     setStatus('', { isWarning: false });
-    elements.manualTools.hidden = true;
-    elements.stage.classList.remove('is-marking');
-    state.userMarkerCount = 0;
+    elements.boxLayer = null;
+    setEditing(false, { initialBoxes: [] });
   }
 
   // ---------- Встроенные примеры ----------
@@ -144,30 +291,27 @@ const VisionDemo = (() => {
     state.mode = 'sample';
     state.sampleKey = sampleKey;
     elements.upload.value = '';
-    renderSampleScene(sampleKey, { withMarkers: false });
+    showInStage(createSceneElement(sampleKey));
     elements.analyzeButton.disabled = false;
     elements.sourceNote.textContent =
       `${SAMPLES[sampleKey].title}. Нарисованная сцена с заранее заданной разметкой.`;
   }
 
   function analyzeSample() {
-    const sample = SAMPLES[state.sampleKey];
-    const detectedCount = sample.objects.filter((object) => !object.hiddenFromDemo).length;
-    renderSampleScene(state.sampleKey, { withMarkers: true });
-    setAutoCount(detectedCount);
+    const demoBoxes = getDemoBoxes(SAMPLES[state.sampleKey]);
+    setAutoCount(demoBoxes.length);
+    setEditing(true, { initialBoxes: demoBoxes });
     setStatus(
-      'Демо-анализ — это не результат научного измерения. Отметки подготовлены заранее, ' +
-      'модель не запускалась. Пересчитайте объекты сами и впишите число в «Ручная проверка».',
+      'Демо-анализ — это не результат научного измерения. Рамки подготовлены заранее, ' +
+      'модель не запускалась, поэтому уверенности у рамок нет. Проверьте разметку: ' +
+      'протяните рамку вокруг пропущенного объекта или уберите лишнюю кнопкой ×.',
       { isWarning: true },
     );
   }
 
   // ---------- Файл пользователя ----------
 
-  function createMediaFrame(file) {
-    const frame = document.createElement('div');
-    frame.className = 'media-frame';
-    frame.style.position = 'relative';
+  function createMediaElement(file) {
     const url = URL.createObjectURL(file);
     const isVideo = file.type.startsWith('video/');
     const media = document.createElement(isVideo ? 'video' : 'img');
@@ -176,11 +320,10 @@ const VisionDemo = (() => {
       media.controls = true;
     } else {
       media.alt = 'Загруженное фото с поля';
+      // Иначе браузер начнёт перетаскивать картинку вместо рисования рамки.
+      media.draggable = false;
     }
-    const markerLayer = document.createElement('div');
-    markerLayer.className = 'marker-layer';
-    frame.append(media, markerLayer);
-    return { frame, isVideo };
+    return { media, isVideo };
   }
 
   function handleUpload() {
@@ -195,44 +338,31 @@ const VisionDemo = (() => {
       return;
     }
     resetResult();
-    const { frame, isVideo } = createMediaFrame(file);
+    const { media, isVideo } = createMediaElement(file);
     state.mode = isVideo ? 'user-video' : 'user-image';
-    elements.stage.replaceChildren(frame);
+    showInStage(media);
     elements.analyzeButton.disabled = false;
     elements.sourceNote.textContent = `Ваш файл: ${file.name}`;
   }
 
   function analyzeUserFile() {
     setAutoCount(null);
-    setManualCount(0);
-    elements.manualTools.hidden = false;
     const isImage = state.mode === 'user-image';
-    elements.stage.classList.toggle('is-marking', isImage);
+    if (isImage) {
+      setEditing(true, { initialBoxes: [] });
+    } else {
+      elements.manualTools.hidden = false;
+      setManualCount(0);
+    }
     const howToCount = isImage
-      ? 'Кликните по каждому насекомому или бобу на фото — счётчик обновится.'
+      ? 'Протяните рамку вокруг каждого насекомого или боба (или просто кликните) — ' +
+        'счётчик обновится. Лишнюю рамку уберите кнопкой ×.'
       : 'Считайте объекты кнопками +1 / −1 во время просмотра видео.';
     setStatus(
-      'Модель компьютерного зрения не подключена, поэтому автоматического подсчёта для ' +
-      `вашего файла нет. ${howToCount} Позже это число можно будет сравнить с моделью.`,
+      'Модель компьютерного зрения не подключена, поэтому автоматического подсчёта и ' +
+      `уверенности для вашего файла нет. ${howToCount}`,
       { isWarning: true },
     );
-  }
-
-  function handleStageClick(event) {
-    const isMarkingImage = state.mode === 'user-image' && !elements.manualTools.hidden;
-    const frame = elements.stage.querySelector('.media-frame');
-    if (!isMarkingImage || !frame) {
-      return;
-    }
-    const bounds = frame.getBoundingClientRect();
-    const marker = document.createElement('span');
-    marker.className = 'user-marker';
-    state.userMarkerCount += 1;
-    marker.textContent = String(state.userMarkerCount);
-    marker.style.left = `${((event.clientX - bounds.left) / bounds.width) * 100}%`;
-    marker.style.top = `${((event.clientY - bounds.top) / bounds.height) * 100}%`;
-    frame.querySelector('.marker-layer').append(marker);
-    setManualCount(state.userMarkerCount);
   }
 
   function changeManualCount(delta) {
@@ -240,10 +370,13 @@ const VisionDemo = (() => {
     setManualCount(current + delta);
   }
 
-  function resetUserMarkers() {
-    elements.stage.querySelectorAll('.user-marker').forEach((marker) => marker.remove());
-    state.userMarkerCount = 0;
-    setManualCount(0);
+  function resetBoxes() {
+    if (state.mode === 'user-video') {
+      setManualCount(0);
+      return;
+    }
+    state.boxes = [...state.initialBoxes];
+    renderBoxes();
   }
 
   function handleAnalyze() {
@@ -270,12 +403,11 @@ const VisionDemo = (() => {
     });
     elements.upload.addEventListener('change', handleUpload);
     elements.analyzeButton.addEventListener('click', handleAnalyze);
-    elements.stage.addEventListener('click', handleStageClick);
     elements.manualCount.addEventListener('input', updateDifference);
     document.getElementById('manual-plus').addEventListener('click', () => changeManualCount(1));
     document.getElementById('manual-minus')
       .addEventListener('click', () => changeManualCount(-1));
-    document.getElementById('manual-reset').addEventListener('click', resetUserMarkers);
+    document.getElementById('manual-reset').addEventListener('click', resetBoxes);
   }
 
   return { init };

@@ -10,6 +10,7 @@ const InsightsPage = (() => {
     effect: 'Эффект',
     relationship: 'Связь',
     weather: 'Погода',
+    unusual: 'Необычные изменения',
     quality: 'Качество данных',
   };
 

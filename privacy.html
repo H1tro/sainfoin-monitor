@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конфиденциальность — Sainfoin AI</title>
+  <meta name="description" content="Какие данные собирает прототип Sainfoin AI и кому они передаются.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Конфиденциальность — Sainfoin AI">
+  <meta property="og:description" content="Какие данные собирает прототип Sainfoin AI и кому они передаются.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <header class="site-header" data-site-header></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Конфиденциальность</span>
+        <h1>Какие данные собирает прототип</h1>
+        <p class="lead">Коротко: почти никакие. Сервера с аккаунтами пока нет — всё, что вы
+          вводите, остаётся в вашем браузере.</p>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="table-wrap">
+          <table class="table-plain">
+            <thead><tr><th>Что</th><th>Где хранится</th><th>Кому передаётся</th></tr></thead>
+            <tbody>
+              <tr><td>Наблюдения, история анализов, настройки хозяйства</td>
+                <td>localStorage вашего браузера</td><td>Никому</td></tr>
+              <tr><td>Заявка с формы «Контакты»</td><td>localStorage вашего браузера</td>
+                <td>Никому — отправка на сервер ещё не подключена</td></tr>
+              <tr><td>Координаты поля из настроек</td><td>localStorage</td>
+                <td>Open-Meteo — только для прогноза погоды</td></tr>
+              <tr><td>IP-адрес при загрузке страницы</td><td>—</td>
+                <td>Vercel (хостинг) и Google Fonts (шрифт Manrope)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lead" style="margin-top:32px">Удалить свои данные можно в кабинете:
+          «Настройки → Удалить мои наблюдения» или очисткой данных сайта в браузере. Когда
+          появятся аккаунты (весна 2027), эта страница будет обновлена до запуска.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+  <script src="js/site/layout.js"></script>
+  <script src="js/site/effects.js"></script>
+</body>
+</html>

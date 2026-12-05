@@ -79,6 +79,7 @@ const Dashboard = (() => {
       ? 'Вывод о влиянии пасеки пока нельзя сделать'
       : `У пасеки семян в среднем ${Format.formatSignedPercent(result.percent)} к обычному участку`;
     container.innerHTML = `
+      ${DashboardVisuals.renderRecordStrip(observations)}
       <div class="insight-head">${Ui.estimateBadges(observations)} ${Ui.badge('hypothesis')}</div>
       <h3 class="insight-title">${headline}</h3>
       ${Ui.confidenceMeter(result.confidence)}
@@ -89,12 +90,13 @@ const Dashboard = (() => {
 
   function renderSteps(observations) {
     const steps = SeasonAdvisor.buildSteps(observations);
-    document.getElementById('overview-steps').innerHTML = `<ol class="step-list">${steps.map(
-      ({ title, reason, action }) => `<li>
-        <div><b>${title}</b><p>${reason}</p></div>
+    document.getElementById('overview-steps').innerHTML = `<ol class="ai-bubbles">${steps.map(
+      ({ title, reason, action }) => `<li class="ai-bubble">
+        <b>${title}</b><p>${reason}</p>
         <button class="button button-ghost button-small" type="button"
           data-step-route="${action.route}" data-step-plot="${action.plotType || ''}">
-          ${action.label}</button></li>`).join('')}</ol>`;
+          ${action.label}</button></li>`).join('')}</ol>
+      <p class="small-note">Советы строятся правилами по журналу, это не нейросеть.</p>`;
   }
 
   // ---------- Поля и графики ----------
@@ -116,21 +118,6 @@ const Dashboard = (() => {
           <b>${Format.formatNumber(getPlotMean(observations, plotType, 'podsPerRaceme'))}</b></div>
       </div>`;
     }).join('');
-  }
-
-  function renderBars(containerId, observations, metric) {
-    const means = PLOT_ORDER.map((plotType) => getPlotMean(observations, plotType, metric));
-    const largest = Math.max(...means.filter(Number.isFinite), 0);
-    document.getElementById(containerId).innerHTML = PLOT_ORDER.map((plotType, index) => {
-      const plot = Domain.PLOT_TYPES[plotType];
-      const widthPercent = largest > 0 && Number.isFinite(means[index])
-        ? (means[index] / largest) * 100 : 0;
-      return `<div class="bar-row">
-        <span>${plot.shortTitle}</span>
-        <span class="bar-track"><span style="width:${widthPercent}%;background:${plot.accent}"></span></span>
-        <b>${Format.formatNumber(means[index])}</b></div>`;
-    }).join('') + `<p class="small-note">${Domain.METRICS[metric].label}, среднее.
-      ${Ui.sourceBadge(observations)}</p>`;
   }
 
   function renderProgress(observations) {
@@ -187,8 +174,12 @@ const Dashboard = (() => {
     renderMainInsight(observations);
     renderSteps(observations);
     renderPlots(observations);
-    renderBars('overview-activity', observations, 'visitsPer10Min');
-    renderBars('overview-comparison', observations, 'seedsGramsPerM2');
+    document.getElementById('overview-field').innerHTML =
+      DashboardVisuals.renderFieldScene(observations);
+    document.getElementById('overview-activity').innerHTML =
+      DashboardVisuals.renderRangeChart(observations, 'visitsPer10Min');
+    document.getElementById('overview-comparison').innerHTML =
+      DashboardVisuals.renderRangeChart(observations, 'seedsGramsPerM2');
     renderProgress(observations);
     renderRecent(observations);
     document.getElementById('overview-farm').textContent = SettingsStore.load().farmName;

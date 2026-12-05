@@ -8,6 +8,10 @@
         участков, аналитика урожая семян эспарцета, экономика хозяйства.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -63,28 +67,43 @@
         <p class="panel-lead">Хозяйство: <b id="overview-farm">—</b>. Цифры с плашкой
           «Демо» придуманы для показа — снимите галочку «Демо-данные» сверху, чтобы видеть
           только свои записи.</p>
+        <div class="overview-grid">
+          <div class="overview-main">
+            <article class="card field-card">
+              <div class="card-title-row"><div><h2>Поле сегодня</h2>
+                <p class="card-lead">Три участка опыта: средние по журналу наблюдений.</p></div>
+                <a class="tile-link" href="#monitoring">Журнал</a></div>
+              <div id="overview-field"></div>
+            </article>
+            <div class="overview-pair">
+              <article class="card">
+                <div class="card-title-row"><h2>Погода у поля</h2>
+                  <span class="badge badge-external">Внешний источник</span></div>
+                <div id="overview-weather"></div>
+              </article>
+              <article class="card">
+                <h2>Активность опылителей</h2>
+                <div id="overview-activity"></div>
+              </article>
+            </div>
+          </div>
+          <aside class="overview-side">
+            <article class="card">
+              <h2>Главный вопрос: даёт ли пасека прибавку семян?</h2>
+              <div id="overview-insight"></div>
+            </article>
+            <article class="card ai-card">
+              <div class="card-title-row"><h2>AI-советник</h2>
+                <span class="badge badge-model">Правила</span></div>
+              <div id="overview-steps"></div>
+            </article>
+          </aside>
+        </div>
         <div class="kpi-grid" id="overview-kpis"></div>
         <div class="dash-grid">
           <article class="card dash-wide">
-            <h2>Главный вопрос: даёт ли пасека прибавку семян?</h2>
-            <div id="overview-insight"></div>
-          </article>
-          <article class="card">
-            <h2>Следующие шаги</h2>
-            <div id="overview-steps"></div>
-          </article>
-          <article class="card dash-wide">
             <h2>Участки</h2>
             <div class="plot-rows" id="overview-plots"></div>
-          </article>
-          <article class="card">
-            <div class="card-title-row"><h2>Погода у поля</h2>
-              <span class="badge badge-external">Внешний источник</span></div>
-            <div id="overview-weather"></div>
-          </article>
-          <article class="card">
-            <h2>Активность опылителей</h2>
-            <div id="overview-activity"></div>
           </article>
           <article class="card">
             <h2>Семена по участкам</h2>
@@ -236,7 +255,7 @@
         <article class="card vision-result">
           <h2>2. Результат</h2>
           <div class="vision-stage" id="vision-stage">
-            <p class="placeholder">Здесь появится изображение с отметками.</p>
+            <p class="placeholder">Здесь появится изображение с рамками.</p>
           </div>
           <div class="counter-grid">
             <div class="counter">
@@ -251,12 +270,20 @@
               <span class="counter-label">Расхождение</span>
               <span class="counter-value" id="count-difference">—</span>
             </div>
+            <div class="counter">
+              <span class="counter-label">Уверенность модели</span>
+              <span class="counter-value counter-value-muted">нет модели</span>
+            </div>
           </div>
+          <ul class="legend vision-legend">
+            <li><span class="legend-box is-demo"></span>Демо-рамка (задана заранее)</li>
+            <li><span class="legend-box is-manual"></span>Ваша рамка (вручную)</li>
+          </ul>
           <div class="manual-tools" id="manual-tools" hidden>
             <button class="button button-ghost" type="button" id="manual-minus">−1</button>
             <button class="button button-ghost" type="button" id="manual-plus">+1</button>
             <button class="button button-ghost" type="button" id="manual-reset">
-              Сбросить отметки
+              Вернуть исходные рамки
             </button>
           </div>
           <p class="status-note" id="vision-status"></p>
@@ -295,6 +322,16 @@
           <h2>Описательная статистика</h2>
           <div class="table-wrap" id="comparison-stats"></div>
         </article>
+        <div class="card-grid two">
+          <article class="card">
+            <h2>Динамика по датам</h2>
+            <div id="comparison-trend" class="chart"></div>
+          </article>
+          <article class="card">
+            <h2>Условия среды</h2>
+            <div class="table-wrap" id="comparison-conditions"></div>
+          </article>
+        </div>
         <div class="card-grid two" id="comparison-effects"></div>
         <article class="card">
           <div class="chart-header">
@@ -630,8 +667,10 @@
   <script src="js/app/settings-store.js"></script>
   <script src="js/app/router.js"></script>
   <script src="js/app/weather.js"></script>
+  <script src="js/app/dashboard-visuals.js"></script>
   <script src="js/app/dashboard.js"></script>
   <script src="js/app/insights-page.js"></script>
+  <script src="js/app/trend-chart.js"></script>
   <script src="js/app/comparison-page.js"></script>
   <script src="js/app/development-page.js"></script>
   <script src="js/app/yield-page.js"></script>

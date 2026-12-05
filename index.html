@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sainfoin AI — аналитика опыления и семян эспарцета</title>
-  <meta name="description"
-        content="Sainfoin AI измеряет, сколько семян эспарцета дают пчёлы: протокол трёх
-                 участков, журнал наблюдений, статистика с неопределённостью и экономика
-                 хозяйства. Прототип, пилот — цветение 2027 года.">
+  <meta name="description" content="Мониторинг и аналитика опыления эспарцета для фермеров, пасечников и исследователей. Журнал наблюдений, сравнение участков, оценки с неопределённостью. Прототип, пилот — 2027.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Sainfoin AI — аналитика опыления и семян эспарцета">
-  <meta property="og:description"
-        content="Мёд — пасечнику, семена — фермеру, данные — всем. Измеряем, повышает ли
-                 пасека урожай семян эспарцета.">
+  <meta property="og:description" content="Мониторинг и аналитика опыления эспарцета для фермеров, пасечников и исследователей. Журнал наблюдений, сравнение участков, оценки с неопределённостью. Прототип, пилот — 2027.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <script src="js/site/legacy-redirect.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -25,217 +24,305 @@
   <main>
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="reveal">
+          <span class="kicker">Платформа агроаналитики опыления</span>
+          <h1 class="display">Понимаем опыление. Выращиваем лучше.</h1>
+          <p class="lead">Мониторинг и аналитика, которые помогают фермерам, пасечникам и
+            исследователям понять активность опылителей и развитие растений эспарцета.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="product.html">Изучить платформу</a>
+            <a class="button button-ghost" href="#how">Как это работает</a>
+          </div>
           <div class="hero-meta">
             <span class="badge badge-planned">Прототип</span>
             <span class="badge badge-hypothesis">Гипотеза проверяется в 2027</span>
           </div>
-          <h1>Измеряем, сколько семян эспарцета дают пчёлы</h1>
-          <p class="lead">Sainfoin AI — платформа полевого учёта для семенных участков
-            эспарцета: протокол трёх участков, журнал наблюдений, подсчёт по фото и статистика,
-            которая честно говорит, хватает ли данных для вывода.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="app.html#overview">Открыть демо-кабинет</a>
-            <a class="button button-ghost" href="contact.html">Заявка на пилот 2027</a>
-          </div>
-          <p class="small-note">Без регистрации. Демо работает в браузере, наблюдения хранятся
-            только у вас.</p>
         </div>
-
-        <figure class="preview" aria-label="Превью кабинета на демо-данных">
-          <div class="preview-bar"><span></span><span></span><span></span>
-            <p>Обзор сезона · демо-данные</p></div>
-          <div class="preview-body">
-            <div class="preview-kpis">
-              <div class="preview-kpi">Записей<b>18</b><span class="badge badge-demo">Демо</span></div>
-              <div class="preview-kpi">Готовность<b>100 %</b><span class="badge badge-demo">Демо</span></div>
-              <div class="preview-kpi">Эффект на семена<b>+11,6 %</b><span class="badge badge-estimate">Оценка</span></div>
-            </div>
-            <div class="preview-bars">
-              <div class="preview-bar-row"><span>Обычный</span>
-                <div class="preview-track"><div style="width:90%;background:#3f7d58"></div></div><b>34,6</b></div>
-              <div class="preview-bar-row"><span>С пасекой</span>
-                <div class="preview-track"><div style="width:100%;background:#e2ad3b"></div></div><b>38,6</b></div>
-              <div class="preview-bar-row"><span>Под сеткой</span>
-                <div class="preview-track"><div style="width:23%;background:#8a8f86"></div></div><b>9,0</b></div>
-            </div>
-            <div class="preview-insight">
-              <p><b>Уверенность: низкая.</b> 95 % интервал от −4,5 % до +27,6 % включает ноль —
-                вывод о пасеке делать рано.</p>
-            </div>
+        <figure class="hero-photo">
+          <div class="photo-frame reveal-image">
+            <img src="img/hero-bee.jpg" alt="Медоносная пчела собирает нектар с розового
+                 соцветия эспарцета" width="960" height="1200" fetchpriority="high">
           </div>
+          <div class="photo-chip">
+            <span class="muted">Первый пилот</span>
+            <b>Цветение 2027</b>
+            <span class="muted">3 хозяйства · 3 участка</span>
+          </div>
+          <figcaption class="photo-credit">Иллюстрация создана с помощью AI, не снимок с
+            наших участков.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-white">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">Проблема</span>
-          <h2 class="title">Семян для восстановления пастбищ не хватает, а вклад пчёл не измерен</h2>
+        <div class="section-head reveal">
+          <h2 class="title">От наблюдений в поле — к агроаналитике.</h2>
+          <p>Платформа сводит пять источников в один ответ: как опылители связаны с урожаем
+            семян на конкретном поле — и насколько этому можно доверять.</p>
         </div>
-        <div class="grid grid-3">
-          <div class="fact"><b>94 т</b>
-            <p>семян эспарцета государство закупило в 2025 году для пересева пастбищ. Фермерам
-              своих семян не хватает.</p>
-            <a href="https://timesca.com/kyrgyzstan-combats-pastureland-degradation-to-safeguard-livestock-farming/"
-               target="_blank" rel="noopener noreferrer">Times of Central Asia</a></div>
-          <div class="fact"><b>Большая часть</b>
-            <p>пастбищ Кыргызстана деградирована. Часто цитируемая оценка «70 %» — 2015 года и
-              зависит от метода, поэтому точную долю не называем.</p>
-            <a href="research.html#limits">Ограничения данных</a></div>
-          <div class="fact"><b>0 измерений</b>
-            <p>прибавки семян эспарцета от пасеки в условиях Кыргызстана мы не нашли. Решение
-              «ставить ли ульи» принимают на глаз.</p>
-            <a href="research.html">Наша гипотеза</a></div>
+        <div class="flow reveal">
+          <div class="flow-item"><span>01</span><h3>Опылители</h3>
+            <p>Посещения цветков за 10 минут.</p></div>
+          <div class="flow-item"><span>02</span><h3>Развитие растений</h3>
+            <p>Фаза цветения, бобы на соцветие.</p></div>
+          <div class="flow-item"><span>03</span><h3>Условия среды</h3>
+            <p>Погода в день записи и прогноз у поля.</p></div>
+          <div class="flow-item"><span>04</span><h3>Опытные участки</h3>
+            <p>Обычный, у пасеки и под сеткой.</p></div>
+          <div class="flow-item is-result"><span>05</span><h3>Аналитика</h3>
+            <p>Эффект с интервалом и экономика.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-muted">
+    <section class="section" id="ai">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">Как это работает</span>
-          <h2 class="title">Простой полевой опыт, который даёт проверяемый ответ</h2>
+        <div class="section-head reveal">
+          <h2 class="title">AI, который понимает поле.</h2>
+          <p>Статус каждой возможности — честный: что работает в демо сегодня, а что появится
+            после пилота. Подробно — на странице <a href="technology.html">AI-технологии</a>.</p>
         </div>
-        <ol class="steps-list">
-          <li><h3>Три участка</h3><p>Обычный, рядом с пасекой и под сеткой без опылителей.
-            Сетка отделяет вклад пчёл от погоды и почвы.</p></li>
-          <li><h3>Наблюдения</h3><p>Посещения за 10 минут, бобы на соцветие, фаза цветения и
-            масса семян — с телефона прямо у поля.</p></li>
-          <li><h3>Подсчёт по фото</h3><p>Камера помогает считать насекомых и бобы; человек
-            проверяет каждый счёт.</p></li>
-          <li><h3>Вывод с уверенностью</h3><p>Разница участков с 95 % интервалом и экономика:
-            окупаются ли ульи.</p></li>
-        </ol>
-        <p><a class="tile-link" href="how-it-works.html">Протокол подробно</a></p>
+
+        <article class="capability">
+          <div class="reveal">
+            <span class="capability-number">01</span>
+            <h3>Компьютерное зрение</h3>
+            <p>Находит насекомых, цветки и бобы на снимках с поля. Человек проверяет и
+              исправляет каждый подсчёт — по расхождению мы измеряем точность модели.</p>
+            <span class="badge badge-planned">В разработке · после фото пилота</span>
+          </div>
+          <div class="capability-visual vision-visual reveal-image" data-photo-background="img/hero-bee.jpg">
+            <span class="detect-box" style="left:22%;top:38%;width:24%;height:22%">
+              <span>пчела · ручная отметка</span></span>
+            <span class="detect-box" style="left:52%;top:16%;width:30%;height:40%">
+              <span>соцветие · ручная отметка</span></span>
+            <div class="visual-caption">
+              <span class="badge badge-external">Пример разметки</span>
+              <span class="badge badge-planned">Модель не подключена</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="capability">
+          <div class="reveal">
+            <span class="capability-number">02</span>
+            <h3>Агроаналитика</h3>
+            <p>Анализирует наблюдения, погоду и состояние участков. Отличает связь от причины и
+              подсказывает, что измерить дальше.</p>
+            <span class="badge badge-measured">Работает в демо</span>
+          </div>
+          <div class="capability-visual insight-visual reveal">
+            <div class="mini-card"><span class="badge badge-estimate">Оценка</span>
+              <span class="badge badge-demo">Демо</span>
+              <p><b>Посещения и бобы: сильная связь (r = 0,84)</b></p>
+              <p>Корреляция, а не причина: в солнечные дни и пчёл больше, и цветы развиваются
+                лучше.</p></div>
+            <div class="mini-card"><b>Следующий шаг</b>
+              <p>Наблюдайте все три участка в один день, чтобы погода влияла одинаково.</p></div>
+          </div>
+        </article>
+
+        <article class="capability">
+          <div class="reveal">
+            <span class="capability-number">03</span>
+            <h3>Прогнозная аналитика</h3>
+            <p>Помогает оценить возможный урожай и прибыль — только на проверенных данных
+              прошлых сезонов и всегда с интервалом неопределённости.</p>
+            <span class="badge badge-planned">После сезона проверенных данных</span>
+          </div>
+          <div class="capability-visual forecast-visual reveal" role="img"
+               aria-label="Схема: как читать оценку с интервалом">
+            <div class="interval-row"><span>Рано судить</span>
+              <div class="interval-track"><em></em><i style="left:40%;width:34%"></i>
+                <b style="left:57%"></b></div></div>
+            <div class="interval-row"><span>Есть эффект</span>
+              <div class="interval-track"><em></em><i style="left:60%;width:16%"></i>
+                <b style="left:68%"></b></div></div>
+            <div class="interval-row"><span>Мало данных</span>
+              <div class="interval-track"><em></em><i style="left:22%;width:70%"></i>
+                <b style="left:57%"></b></div></div>
+            <p class="small-note">Схема чтения: точка — оценка, полоса — интервал, вертикаль —
+              ноль. Полоса через ноль значит «вывод делать рано».</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-white">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">AI внутри работы, а не рядом</span>
-          <h2 class="title">Каждая функция отвечает на конкретный вопрос хозяйства</h2>
-          <p>Статус указан честно: что уже работает в демо, а что появится после пилота.</p>
+        <div class="section-head reveal">
+          <h2 class="title">Кабинет, в котором видно всё поле.</h2>
+          <p>Мониторинг участков, активность опылителей, развитие растений, выводы и сравнение
+            опыта. Переключите вкладки — данные демонстрационные.</p>
         </div>
-        <div class="grid grid-2">
-          <article class="tile">
-            <div class="tile-head"><h3>Аналитик урожая</h3><span class="badge badge-measured">Работает</span></div>
-            <p>Сравнивает участки, считает эффект пасеки с 95 % интервалом и говорит, хватает ли
-              данных. Слово «доказано» не использует никогда.</p>
-            <a class="tile-link" href="app.html#yield">Попробовать</a>
-          </article>
-          <article class="tile">
-            <div class="tile-head"><h3>AI-выводы</h3><span class="badge badge-measured">Работает</span></div>
-            <p>Ищет связи в журнале: посещения и бобы, погода, качество данных. Отличает
-              корреляцию от причины.</p>
-            <a class="tile-link" href="app.html#insights">Попробовать</a>
-          </article>
-          <article class="tile">
-            <div class="tile-head"><h3>Экономика хозяйства</h3><span class="badge badge-measured">Работает</span></div>
-            <p>Сценарии «без пасеки / с пасекой», безубыточность и прибыль по измеренному
-              интервалу эффекта. Деньги — только формулы.</p>
-            <a class="tile-link" href="app.html#economics">Попробовать</a>
-          </article>
-          <article class="tile">
-            <div class="tile-head"><h3>AI-зрение</h3><span class="badge badge-planned">В разработке</span></div>
-            <p>Детектор насекомых и бобов обучим на фото пилота 2027. Сейчас — демо-разметка и
-              ручной подсчёт: модель мы не изображаем.</p>
-            <a class="tile-link" href="technology.html#vision">Как будет устроено</a>
-          </article>
+        <div class="product-shot reveal" data-shot>
+          <div class="shot-top">
+            <div class="shot-dots"><i></i><i></i><i></i></div>
+            <div class="shot-tabs" role="tablist" aria-label="Разделы превью">
+              <button type="button" role="tab" data-shot-tab="overview" aria-selected="true">Обзор</button>
+              <button type="button" role="tab" data-shot-tab="comparison" aria-selected="false">Сравнение</button>
+              <button type="button" role="tab" data-shot-tab="insights" aria-selected="false">Выводы</button>
+            </div>
+            <span class="badge badge-demo">Демо-данные</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-side" aria-hidden="true">
+              <span class="is-active">Обзор сезона</span><span>Мониторинг поля</span>
+              <span>Развитие растений</span><span>AI-зрение</span><span>AI-выводы</span>
+              <span>Сравнение участков</span><span>Урожай семян</span><span>Экономика</span>
+            </div>
+            <div class="shot-main">
+              <div class="shot-view" data-shot-view="overview">
+                <div class="shot-kpis">
+                  <div class="shot-kpi">Записей<b>18</b>3 участка</div>
+                  <div class="shot-kpi">Готовность<b>100 %</b>15 из 15</div>
+                  <div class="shot-kpi">Посещ./10 мин у пасеки<b>18,5</b>обычный: 9,8</div>
+                  <div class="shot-kpi">Эффект на семена<b>+11,6 %</b>уверенность низкая</div>
+                </div>
+                <div class="shot-row" style="margin-top:16px">
+                  <div class="shot-panel shot-chart">
+                    <h4>Развитие растений: цветение, %</h4>
+                    <svg viewBox="0 0 400 140" role="img" aria-label="Цветение по датам, демо">
+                      <line x1="20" x2="380" y1="130" y2="130" stroke="#e4e8df"/>
+                      <line x1="20" x2="380" y1="75" y2="75" stroke="#e2ad3b" stroke-dasharray="4 4"/>
+                      <polyline fill="none" stroke="#7d9d69" stroke-width="2.5"
+                        points="20,108 92,80.5 164,53 236,36.5 308,64 380,97"/>
+                      <polyline fill="none" stroke="#244c35" stroke-width="2.5"
+                        points="20,105.8 92,77.2 164,50.8 236,33.2 308,61.8 380,99.2"/>
+                    </svg>
+                    <p>Пунктир — массовое цветение (50 %).</p>
+                  </div>
+                  <div class="shot-panel">
+                    <h4>Активность опылителей</h4>
+                    <div class="shot-bars">
+                      <div class="shot-bar"><span>Обычный</span><i style="width:53%;background:#7d9d69"></i><b>9,8</b></div>
+                      <div class="shot-bar"><span>С пасекой</span><i style="width:100%;background:#244c35"></i><b>18,5</b></div>
+                      <div class="shot-bar"><span>Под сеткой</span><i style="width:2%;background:#8a8f86"></i><b>0</b></div>
+                    </div>
+                    <p class="shot-note">Больше посещений ещё не значит больше семян.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="shot-view" data-shot-view="comparison" hidden>
+                <div class="shot-row">
+                  <div class="shot-panel">
+                    <h4>Семена, г/м²</h4>
+                    <div class="shot-bars">
+                      <div class="shot-bar"><span>Обычный</span><i style="width:90%;background:#7d9d69"></i><b>34,6</b></div>
+                      <div class="shot-bar"><span>С пасекой</span><i style="width:100%;background:#244c35"></i><b>38,6</b></div>
+                      <div class="shot-bar"><span>Под сеткой</span><i style="width:23%;background:#8a8f86"></i><b>9,0</b></div>
+                    </div>
+                  </div>
+                  <div class="shot-panel">
+                    <h4>С пасекой против обычного</h4>
+                    <p><b>+11,6 %</b>, 95 % интервал −4,5 … +27,6 %</p>
+                    <div class="interval-track" style="margin-top:12px"><em></em>
+                      <i style="left:45.5%;width:32%"></i><b style="left:61.6%"></b></div>
+                    <p class="shot-note">Интервал включает ноль — уверенность низкая.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="shot-view" data-shot-view="insights" hidden>
+                <div class="shot-row">
+                  <div class="shot-panel"><h4>Связь</h4>
+                    <p>Посещения и бобы: r = 0,84 на 12 парах. Это корреляция, а не причина.</p></div>
+                  <div class="shot-panel"><h4>Погода</h4>
+                    <p>Больше всего посещений в солнечные дни, меньше всего — в ветер.</p></div>
+                </div>
+                <div class="shot-panel"><h4>Качество данных</h4>
+                  <p>Все 18 записей — демо. Масса семян — главный показатель гипотезы.</p></div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-dark">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Для кого</span>
-          <h2 class="title">Мёд — пасечнику, семена — фермеру, данные — всем</h2>
-        </div>
-        <div class="grid grid-3">
-          <article class="tile"><h3>Фермерам-семеноводам</h3>
-            <p>Узнать, окупятся ли ульи у семенного участка, по своим данным, а не на глаз.</p>
-            <a class="tile-link" href="farmers.html">Подробнее</a></article>
-          <article class="tile"><h3>Пасечникам</h3>
-            <p>Медоносная стоянка на эспарцете и данные, которые помогут договориться об оплате
-              опыления.</p>
-            <a class="tile-link" href="beekeepers.html">Подробнее</a></article>
-          <article class="tile"><h3>Исследователям и программам</h3>
-            <p>Единый протокол, проверяемые данные нескольких хозяйств и отчёты с методикой.</p>
-            <a class="tile-link" href="research.html">Подробнее</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container split">
-        <div>
-          <span class="kicker">Принцип данных</span>
-          <h2 class="title">Каждое число помечено: откуда оно</h2>
-          <p class="lead">Мы не выдаём демо за измерение, модель за наблюдение, а корреляцию за
-            причину. Для покупателя данных это и есть главная ценность.</p>
-        </div>
-        <ul class="check-list">
-          <li><span class="badge badge-measured">Измерено</span> — внесено человеком с поля</li>
-          <li><span class="badge badge-estimate">Оценка</span> — вычислено статистикой, с интервалом</li>
-          <li><span class="badge badge-model">Модель</span> — симуляция с условными коэффициентами</li>
-          <li><span class="badge badge-demo">Демо</span> — придумано для показа интерфейса</li>
-          <li><span class="badge badge-hypothesis">Гипотеза</span> — то, что проект проверяет</li>
-          <li><span class="badge badge-external">Внешний источник</span> — например, прогноз погоды</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Планы</span>
-          <h2 class="title">Пилот бесплатный. Цены — после измеренного результата</h2>
-        </div>
-        <div class="grid grid-3">
-          <article class="tile plan"><h3>Пилот 2027</h3><p class="plan-price">Бесплатно</p>
-            <p>3 хозяйства-партнёра, методика, помощь с камерой, отчёт сезона.</p></article>
-          <article class="tile plan plan-featured"><h3>Хозяйство</h3><p class="plan-price">После пилота</p>
-            <p>Кабинет, аналитика, советник сезона, отчёт для банка или программы.</p></article>
-          <article class="tile plan"><h3>Организация</h3><p class="plan-price">По договору</p>
-            <p>Сеть участков, сводные отчёты, выгрузка данных, API.</p></article>
-        </div>
-        <p><a class="tile-link" href="pricing.html">Сравнить планы</a></p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head"><span class="kicker">FAQ</span>
-          <h2 class="title">Частые вопросы</h2></div>
-        <div class="faq">
-          <details><summary>Доказано ли, что пасека повышает урожай семян эспарцета?</summary>
-            <p>Нет. Это гипотеза. Эспарцет опыляется насекомыми, поэтому эффект ожидаем, но в
-              условиях Кыргызстана он не измерен. Пилот 2027 года даст первые данные.</p></details>
-          <details><summary>Что значит «AI» в Sainfoin AI?</summary>
-            <p>Сейчас это статистика и правила над вашими данными: оценки с интервалами, поиск
-              связей, советы. Компьютерное зрение подключим после сбора фото на пилоте. Что
-              работает, а что нет — на странице <a href="technology.html">AI-технологии</a>.</p></details>
-          <details><summary>Нужен ли интернет у поля?</summary>
-            <p>Нет. Журнал работает в браузере без сети; интернет нужен только для прогноза погоды.</p></details>
-          <details><summary>Где хранятся мои данные?</summary>
-            <p>В прототипе — только в вашем браузере. Резервную копию можно скачать в разделе
-              «Отчёты». Сервер с аккаунтами появится весной 2027.</p></details>
-          <details><summary>Сколько стоит?</summary>
-            <p>Пилот бесплатный для трёх хозяйств. Цены плана «Хозяйство» назовём после пилота:
-              без измеренного эффекта честно обосновать цену нельзя.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark">
-      <div class="container cta">
-        <h2>Станьте одним из трёх хозяйств пилота 2027 года</h2>
         <div class="hero-actions">
-          <a class="button button-secondary" href="contact.html">Подать заявку</a>
-          <a class="button button-ghost cta-ghost" href="app.html#overview">Открыть демо</a>
+          <a class="button button-primary" href="app.html#overview">Открыть демо-кабинет</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="title">Как это работает.</h2>
+          <p>Четыре шага от полевого журнала до решения. Протокол подробно —
+            <a href="how-it-works.html">на отдельной странице</a>.</p>
+        </div>
+        <ol class="steps-list reveal">
+          <li><h3>Соберите данные</h3><p>Посещения, цветение, бобы и масса семян — с телефона у
+            поля, даже без интернета.</p></li>
+          <li><h3>Анализ</h3><p>Средние, интервалы, связи показателей и поправка на погоду.</p></li>
+          <li><h3>Поймите закономерности</h3><p>Где эффект виден, где данных пока мало и почему.</p></li>
+          <li><h3>Примите решение</h3><p>Окупятся ли ульи — по формулам, на ваших числах.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="badge badge-hypothesis">Гипотеза, не вывод</span>
+            <h2 class="title" style="margin-top:16px">Три участка одного поля.</h2>
+          </div>
+          <p>Платформа сравнивает наблюдения и оценивает возможную связь опыления с урожаем
+            семян. Доказательством это станет только после повторов в разных сезонах и
+            хозяйствах.</p>
+        </div>
+        <div class="plots reveal">
+          <article class="plot-panel"><span class="plot-swatch is-netted" style="--swatch:#8a8f86"></span>
+            <h3>Контроль под сеткой</h3>
+            <p>Насекомые не попадают к цветкам. Показывает, сколько семян без опылителей.</p></article>
+          <article class="plot-panel"><span class="plot-swatch" style="--swatch:#7d9d69"></span>
+            <h3>Обычный участок</h3>
+            <p>Опыляют местные насекомые. Разница с сеткой — вклад всех опылителей.</p></article>
+          <article class="plot-panel"><span class="plot-swatch" style="--swatch:#c4477a"></span>
+            <h3>Участок у пасеки</h3>
+            <p>Ульи у края на время цветения. Разница с обычным — возможный вклад пасеки.</p></article>
+        </div>
+        <p class="hero-actions"><a class="tile-link" href="research.html">Методика, источники и ограничения</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="title">Для тех, кто работает в поле.</h2>
+          <p>Мёд — пасечнику, семена — фермеру, данные — всем.</p>
+        </div>
+        <div class="audiences">
+          <article class="audience audience-farmers reveal">
+            <div><span class="kicker">Фермерам</span>
+              <h3>Понимайте своё поле.</h3>
+              <p>Состояние участков, развитие растений и результат сезона — и расчёт, окупятся
+                ли ульи у семенного участка.</p></div>
+            <div class="hero-actions"><a class="button button-ghost" href="farmers.html">Для фермеров</a></div>
+          </article>
+          <article class="audience audience-beekeepers reveal">
+            <div><span class="kicker">Пасечникам</span>
+              <h3>Покажите пользу своих пчёл.</h3>
+              <p>Активность опылителей на эспарцете и данные, с которыми проще договориться с
+                фермером о стоянке и оплате опыления.</p></div>
+            <div class="hero-actions"><a class="button button-ghost" href="beekeepers.html">Для пасечников</a></div>
+          </article>
+        </div>
+        <div class="audience-research reveal">
+          <div><h3>Исследователям и программам пересева</h3>
+            <p>Единый протокол для нескольких хозяйств, проверяемые данные, отчёты с методикой.</p></div>
+          <a class="button button-ghost" href="research.html">Для исследователей</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container cta reveal">
+        <span class="kicker">Пилот 2027 — бесплатно для трёх хозяйств</span>
+        <h2>Интеллект — для каждого поля.</h2>
+        <p class="lead">Превращайте полевые наблюдения в понятные выводы.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="app.html#overview">Открыть Sainfoin AI</a>
+          <a class="button button-ghost cta-ghost" href="contact.html">Заявка на пилот</a>
         </div>
       </div>
     </section>
@@ -243,5 +330,6 @@
 
   <footer class="site-footer" data-site-footer></footer>
   <script src="js/site/layout.js"></script>
+  <script src="js/site/effects.js"></script>
 </body>
 </html>

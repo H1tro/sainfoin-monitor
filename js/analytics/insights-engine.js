@@ -6,6 +6,11 @@ const InsightsEngine = (() => {
   const STRONG_CORRELATION = 0.6;
   const MODERATE_CORRELATION = 0.3;
   const POLLINATED_PLOTS = ['open', 'apiary'];
+  // Порог модифицированного z-score, рекомендованный Iglewicz и Hoaglin для поиска выбросов.
+  const UNUSUAL_Z_SCORE = 3.5;
+  const MIN_RECORDS_FOR_UNUSUAL = 5;
+  const MAX_UNUSUAL_SHOWN = 3;
+  const UNUSUAL_METRICS = ['visitsPer10Min', 'podsPerRaceme', 'seedsGramsPerM2'];
 
   function describeCorrelationStrength(coefficient) {
     const absolute = Math.abs(coefficient);
@@ -117,6 +122,55 @@ const InsightsEngine = (() => {
       basis: `${observations.length} записей` };
   }
 
+  function findUnusualInPlot(observations, plotType, metric) {
+    const records = observations.filter((item) =>
+      item.plotType === plotType && Number.isFinite(item[metric]));
+    if (records.length < MIN_RECORDS_FOR_UNUSUAL) {
+      return [];
+    }
+    const values = records.map((item) => item[metric]);
+    const scores = Statistics.getModifiedZScores(values);
+    if (!scores) {
+      return [];
+    }
+    const median = Statistics.getMedian(values);
+    return records
+      .map((record, index) => ({ record, metric, median, score: scores[index] }))
+      .filter(({ score }) => Math.abs(score) > UNUSUAL_Z_SCORE);
+  }
+
+  function describeUnusual({ record, metric, median }) {
+    const plotTitle = Domain.PLOT_TYPES[record.plotType].shortTitle;
+    const metricLabel = Domain.METRICS[metric].shortLabel;
+    return `${Format.formatDate(record.date)}, ${plotTitle}: ` +
+      `${Format.formatNumber(record[metric])} ${metricLabel} ` +
+      `(обычно около ${Format.formatNumber(median)})`;
+  }
+
+  // Ищем записи, которые резко выбиваются из остальных записей того же участка.
+  // Это повод перепроверить запись (опечатка, другой метод, ветер), а не открытие.
+  function buildUnusualChangesInsight(observations) {
+    const unusual = Object.keys(Domain.PLOT_TYPES).flatMap((plotType) =>
+      UNUSUAL_METRICS.flatMap((metric) => findUnusualInPlot(observations, plotType, metric)))
+      .sort((first, second) => Math.abs(second.score) - Math.abs(first.score));
+    const basis = `участки с ${MIN_RECORDS_FOR_UNUSUAL}+ записями, медиана и MAD`;
+    if (unusual.length === 0) {
+      return { id: 'unusual', kind: 'unusual', tone: 'success',
+        title: 'Резко выбивающихся записей нет',
+        text: 'Ни одна запись не отличается от остальных записей своего участка настолько, ' +
+          'чтобы её стоило перепроверить. На малом числе записей проверка грубая.',
+        basis };
+    }
+    const shown = unusual.slice(0, MAX_UNUSUAL_SHOWN).map(describeUnusual).join('; ');
+    const hiddenCount = unusual.length - MAX_UNUSUAL_SHOWN;
+    const more = hiddenCount > 0 ? ` И ещё ${hiddenCount}.` : '';
+    return { id: 'unusual', kind: 'unusual', tone: 'warning',
+      title: `Необычные значения: ${unusual.length} — проверьте записи`,
+      text: `${shown}.${more} Сверьте с полевым журналом: это может быть опечатка, ` +
+        'другой способ учёта или особый день. Не удаляйте запись, если она верна.',
+      basis };
+  }
+
   /** Все выводы по журналу, от главного к второстепенному. */
   function buildInsights(observations) {
     if (observations.length === 0) {
@@ -127,6 +181,7 @@ const InsightsEngine = (() => {
       buildEffectInsight(observations, 'podsPerRaceme'),
       buildVisitsPodsInsight(observations),
       buildWeatherInsight(observations),
+      buildUnusualChangesInsight(observations),
       buildDataQualityInsight(observations),
     ].filter(Boolean);
   }
