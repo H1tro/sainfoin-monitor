@@ -424,6 +424,12 @@ legend { font-weight: 700; color: var(--color-green-700); margin-bottom: var(--s
 
 .site-footer { text-align: center; font-size: 0.85rem; color: var(--color-text-muted);
   padding: var(--space-5); }
+.site-footer p { margin: var(--space-1) 0; }
+.footer-team { font-size: 0.95rem; color: var(--color-green-900); }
+
+.prototype-notice { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4);
+  border-radius: 12px; background: var(--color-gold-100); border: 1px solid #ecd28d;
+  font-size: 0.95rem; }
 
 /* ---------- Мобильная версия ---------- */
 @media (max-width: 860px) {
