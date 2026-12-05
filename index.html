@@ -20,8 +20,10 @@
     <nav class="tabs" role="tablist" aria-label="Разделы">
       <button class="tab" role="tab" data-tab="home">Главная</button>
       <button class="tab" role="tab" data-tab="field">Полевое сравнение</button>
+      <button class="tab" role="tab" data-tab="simulation">Симуляция</button>
       <button class="tab" role="tab" data-tab="vision">Компьютерное зрение</button>
       <button class="tab" role="tab" data-tab="calculator">Калькулятор</button>
+      <button class="tab" role="tab" data-tab="budget">Бюджет старта</button>
       <button class="tab" role="tab" data-tab="sources">Источники</button>
     </nav>
   </header>
@@ -46,6 +48,9 @@
             <button class="button button-secondary" data-go="field"
                     data-scroll="observation-form-card">
               Добавить наблюдение
+            </button>
+            <button class="button button-ghost" data-go="simulation">
+              Смотреть симуляцию поля
             </button>
           </div>
         </div>
@@ -279,6 +284,72 @@
       </article>
     </section>
 
+    <!-- СИМУЛЯЦИЯ -->
+    <section class="panel" id="panel-simulation" role="tabpanel" data-panel="simulation" hidden>
+      <h1>Симуляция сезона на поле</h1>
+      <div class="warning-banner" role="note">
+        <strong>Это модель-иллюстрация, а не прогноз.</strong>
+        Коэффициенты условные. Симуляция показывает механизм: пчела посещает цветок → цветок
+        опыляется → появляется боб с семенем. Сколько семян даст пасека на самом деле, покажет
+        только полевое сравнение.
+      </div>
+
+      <div class="sim-layout">
+        <article class="card sim-field-card">
+          <div class="sim-toolbar">
+            <button class="button button-primary" type="button" id="sim-run-button">
+              ▶ Запустить
+            </button>
+            <button class="button button-ghost" type="button" id="sim-reset-button">
+              Новый сезон
+            </button>
+            <label class="inline-label sim-inline">Скорость
+              <select id="sim-speed">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="inline-label sim-inline">Ульев у участка:
+              <output id="sim-hive-output">3</output>
+              <input type="range" id="sim-hive-range" min="0" max="6" step="1">
+            </label>
+          </div>
+          <p class="sim-status" id="sim-status" aria-live="polite"></p>
+          <canvas id="sim-canvas" class="sim-canvas"
+                  aria-label="Поле с тремя участками эспарцета, ульями и пчёлами"></canvas>
+          <p class="small-note">1 точка ≈ 1 пчела-сборщица. Цвет соцветия — состояние его
+            цветков. Нажмите на соцветие, чтобы рассмотреть его.</p>
+          <div class="sim-events">
+            <p class="sim-events-title">Вызвать событие:</p>
+            <div class="sim-event-buttons" id="sim-event-buttons"></div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="sim-random-events" checked>
+              Случайные события погоды
+            </label>
+          </div>
+        </article>
+
+        <div class="sim-side">
+          <article class="card">
+            <h2>Соцветие крупным планом</h2>
+            <div id="sim-inspector"></div>
+          </article>
+          <article class="card">
+            <h2>Что произошло</h2>
+            <ul class="sim-log" id="sim-log"></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="sim-plot-stats" id="sim-plot-stats"></div>
+
+      <article class="card" id="sim-harvest-card" hidden>
+        <h2>Итог сезона: семена по участкам</h2>
+        <div id="sim-harvest"></div>
+      </article>
+    </section>
+
     <!-- КОМПЬЮТЕРНОЕ ЗРЕНИЕ -->
     <section class="panel" id="panel-vision" role="tabpanel" data-panel="vision" hidden>
       <h1>Компьютерное зрение: демонстрация</h1>
@@ -417,6 +488,55 @@
       </div>
     </section>
 
+    <!-- БЮДЖЕТ СТАРТА -->
+    <section class="panel" id="panel-budget" role="tabpanel" data-panel="budget" hidden>
+      <h1>Сколько нужно денег на старт</h1>
+      <p class="lead">
+        Смета пилота: одно хозяйство-партнёр, три участка (обычный, с пасекой, под сеткой),
+        один сезон цветения. Цены — ориентиры рынка Кыргызстана; чего нет на местном рынке,
+        взято из Китая. Курс: <span id="budget-rate">—</span> сом за $1 (НБ КР, 01.12.2026).
+      </p>
+
+      <div class="card-grid two budget-totals">
+        <article class="card">
+          <p class="small-note">Минимальный пилот</p>
+          <p class="budget-amount" id="budget-total-minimal">—</p>
+          <p class="small-note" id="budget-usd-minimal">—</p>
+        </article>
+        <article class="card highlight-card">
+          <p class="small-note">Полный пилот</p>
+          <p class="budget-amount" id="budget-total-full">—</p>
+          <p class="small-note" id="budget-usd-full">—</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="budget-switch" role="group" aria-label="Сценарий сметы">
+          <button class="button button-ghost" type="button" data-scenario="minimal"
+                  aria-pressed="true">Минимальный пилот</button>
+          <button class="button button-ghost" type="button" data-scenario="full"
+                  aria-pressed="false">Полный пилот</button>
+        </div>
+        <p class="small-note" id="budget-scenario-note"></p>
+        <div class="table-wrap">
+          <table class="records-table budget-table">
+            <thead>
+              <tr>
+                <th>Статья</th><th>Кол-во</th><th>Цена за ед.</th><th>Сумма</th>
+                <th>Источник цены</th>
+              </tr>
+            </thead>
+            <tbody id="budget-rows"></tbody>
+          </table>
+        </div>
+        <p class="small-note">
+          Цены собраны в ноябре–декабре 2026 из объявлений и новостей, а не из счетов
+          поставщиков. Земля под пилот — у хозяйства-партнёра, аренда не учтена: открытых
+          ставок аренды за гектар мы не нашли. Перед покупкой цены нужно уточнить.
+        </p>
+      </article>
+    </section>
+
     <!-- ИСТОЧНИКИ -->
     <section class="panel" id="panel-sources" role="tabpanel" data-panel="sources" hidden>
       <h1>Источники и ограничения</h1>
@@ -477,8 +597,14 @@
   <script src="js/observation-store.js"></script>
   <script src="js/comparison-chart.js"></script>
   <script src="js/comparison.js"></script>
+  <script src="js/simulation/model.js"></script>
+  <script src="js/simulation/events.js"></script>
+  <script src="js/simulation/renderer.js"></script>
+  <script src="js/simulation/panels.js"></script>
+  <script src="js/simulation/controller.js"></script>
   <script src="js/vision-demo.js"></script>
   <script src="js/calculator.js"></script>
+  <script src="js/budget.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
