@@ -6,7 +6,7 @@ const DashboardVisuals = (() => {
   // Где на сцене стоят метки участков, в % от ширины и высоты сцены.
   const CHIP_POSITIONS = {
     open: { left: 6, top: 14 },
-    apiary: { left: 40, top: 46 },
+    apiary: { left: 6, top: 52 },
     isolated: { left: 64, top: 12 },
   };
   // Запас над самым большим значением, чтобы подпись среднего не упиралась в край.
