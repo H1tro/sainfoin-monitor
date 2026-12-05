@@ -2,12 +2,16 @@
 const FieldComparison = (() => {
   // Ниже этого числа записей на участок сравнение не имеет смысла даже как предварительное.
   const MIN_RECORDS_PER_PLOT = 5;
-  const MEASUREMENT_FIELDS = ['visitsPer10Min', 'podsPerRaceme', 'seedsGramsPerM2'];
+  const MEASUREMENT_FIELDS = ['visitsPer10Min', 'podsPerRaceme', 'seedsGramsPerM2',
+    'floweringPercent'];
   const MEASUREMENT_LIMITS = {
     visitsPer10Min: { min: 0, max: 500 },
     podsPerRaceme: { min: 0, max: 100 },
     seedsGramsPerM2: { min: 0, max: 2000 },
+    floweringPercent: { min: 0, max: 100 },
   };
+  // Другие разделы приложения перерисовываются по этому событию.
+  const CHANGE_EVENT = 'observations-changed';
 
   function getMean(values) {
     if (values.length === 0) {
@@ -149,7 +153,7 @@ const FieldComparison = (() => {
     if (observations.length === 0) {
       const row = document.createElement('tr');
       const cell = createCell('Записей пока нет. Добавьте первое наблюдение.');
-      cell.colSpan = 8;
+      cell.colSpan = 9;
       row.append(cell);
       body.append(row);
       return;
@@ -248,6 +252,11 @@ const FieldComparison = (() => {
     renderPlotCards(observations);
     renderChart(observations);
     renderRecordsTable(observations);
+    document.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: { observations } }));
+  }
+
+  function getCurrentObservations() {
+    return ObservationStore.getObservations({ includeDemo: isDemoIncluded() });
   }
 
   function init() {
@@ -260,5 +269,5 @@ const FieldComparison = (() => {
     refresh();
   }
 
-  return { init };
+  return { init, refresh, getCurrentObservations, isDemoIncluded, CHANGE_EVENT };
 })();

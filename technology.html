@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-технологии — Sainfoin AI</title>
+  <meta name="description" content="Какие AI-технологии Sainfoin AI работают сегодня, какие появятся после пилота и как мы проверяем их надёжность.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="AI-технологии — Sainfoin AI">
+  <meta property="og:description" content="Какие AI-технологии Sainfoin AI работают сегодня, какие появятся после пилота и как мы проверяем их надёжность.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <header class="site-header" data-site-header></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">AI-технологии</span>
+        <h1>Что работает сегодня, а что — после пилота</h1>
+        <p class="lead">Мы не изображаем AI. Ниже — каждая технология платформы, её статус,
+          входные данные и то, как мы проверяем её надёжность.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="table-wrap">
+          <table class="table-plain">
+            <thead><tr><th>Технология</th><th>Статус</th><th>Вход</th><th>Выход</th><th>Метод</th></tr></thead>
+            <tbody>
+              <tr><td><b>Аналитик эффекта</b></td><td><span class="badge badge-measured">Работает</span></td>
+                <td>Журнал наблюдений</td><td>Разница участков, 95 % интервал, уверенность</td>
+                <td>Сравнение средних по Уэлчу; правило «не меньше 5 записей на участок»</td></tr>
+              <tr><td><b>AI-выводы</b></td><td><span class="badge badge-measured">Работает</span></td>
+                <td>Журнал, погода записей</td><td>Связи, погодные перекосы, качество данных</td>
+                <td>Корреляция Пирсона (от 8 пар), группировка по погоде, правила</td></tr>
+              <tr><td><b>Советник сезона</b></td><td><span class="badge badge-measured">Работает</span></td>
+                <td>Журнал, дата</td><td>До 4 следующих шагов</td><td>Правила</td></tr>
+              <tr><td><b>Погода у поля</b></td><td><span class="badge badge-external">Внешний источник</span></td>
+                <td>Координаты поля</td><td>Прогноз на 3 дня, «лётная / нелётная»</td>
+                <td>Open-Meteo; порог лёта — ориентир</td></tr>
+              <tr><td><b>Экономика</b></td><td><span class="badge badge-measured">Работает</span></td>
+                <td>Площадь, цены, расходы, эффект</td><td>Прибыль, безубыточность</td>
+                <td>Детерминированные формулы; текст пояснения — правила</td></tr>
+              <tr id="vision"><td><b>AI-зрение</b></td><td><span class="badge badge-planned">В разработке</span></td>
+                <td>Фото и видео с поля</td><td>Рамки, уверенность, счёт</td>
+                <td>Детектор YOLO, дообученный на фото пилота; ручная проверка каждого счёта</td></tr>
+              <tr><td><b>Прогноз урожая</b></td><td><span class="badge badge-planned">В разработке</span></td>
+                <td>Сезон проверенных данных</td><td>Ожидаемый урожай с интервалом</td>
+                <td>Смешанные модели с поправкой на хозяйство и погоду</td></tr>
+              <tr><td><b>Симуляция сезона</b></td><td><span class="badge badge-model">Модель</span></td>
+                <td>Число ульев, события погоды</td><td>Наглядный ход опыления</td>
+                <td>Агентная модель с условными коэффициентами — только для объяснения</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container grid grid-3">
+        <article class="tile"><h3>Корреляция ≠ причина</h3>
+          <p>В солнечный день и пчёл больше, и цветы развиваются лучше. Поэтому вклад
+            опылителей мы оцениваем только сравнением с участком под сеткой, а связь
+            «посещения — бобы» подписываем как корреляцию.</p></article>
+        <article class="tile"><h3>Посещения ≠ семена</h3>
+          <p>Больше посещений не значит автоматически больше семян. Главный показатель
+            гипотезы — взвешенная масса семян; остальные — промежуточные.</p></article>
+        <article class="tile"><h3>Человек проверяет модель</h3>
+          <p>Каждый автоматический счёт можно исправить вручную. Расхождение «авто против
+            ручного» — наша метрика качества модели зрения.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div><span class="kicker">Как появится модель зрения</span>
+          <h2 class="title">Путь от фото к счётчику</h2></div>
+        <ol class="check-list">
+          <li>Пилот 2027: ≥ 1 500 кадров насекомых и соцветий с трёх хозяйств.</li>
+          <li>Ручная разметка рамок командой и проверка второй парой глаз.</li>
+          <li>Дообучение детектора YOLO, отложенная выборка для проверки.</li>
+          <li>Публикация точности: средняя ошибка счёта на соцветие.</li>
+          <li>Подключение в кабинет с обязательной ручной проверкой.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+  <script src="js/site/layout.js"></script>
+</body>
+</html>

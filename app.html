@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обзор — Sainfoin AI</title>
+  <meta name="description" content="Демо-кабинет Sainfoin AI: журнал наблюдений, сравнение
+        участков, аналитика урожая семян эспарцета, экономика хозяйства.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Разделы приложения">
+    <a class="app-logo" href="index.html">
+      <img src="img/logo.svg" alt="" width="30" height="30">
+      <span>Sainfoin AI</span>
+    </a>
+    <nav class="app-nav">
+      <p class="app-nav-group">Обзор</p>
+      <a href="#overview" data-route="overview">Обзор сезона</a>
+      <p class="app-nav-group">Поле</p>
+      <a href="#monitoring" data-route="monitoring">Мониторинг поля</a>
+      <a href="#development" data-route="development">Развитие растений</a>
+      <a href="#vision" data-route="vision">AI-зрение</a>
+      <p class="app-nav-group">Анализ</p>
+      <a href="#insights" data-route="insights">AI-выводы</a>
+      <a href="#comparison" data-route="comparison">Сравнение участков</a>
+      <a href="#yield" data-route="yield">Урожай семян</a>
+      <a href="#economics" data-route="economics">Экономика хозяйства</a>
+      <p class="app-nav-group">Исследование</p>
+      <a href="#simulation" data-route="simulation">Симуляция сезона</a>
+      <a href="#budget" data-route="budget">Бюджет пилота</a>
+      <a href="#sources" data-route="sources">Источники</a>
+      <p class="app-nav-group">Аккаунт</p>
+      <a href="#reports" data-route="reports">Отчёты</a>
+      <a href="#settings" data-route="settings">Настройки</a>
+    </nav>
+    <p class="app-sidebar-note">Демо-режим: данные хранятся только в этом браузере.
+      <a href="index.html">← На сайт</a></p>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="app-nav-toggle" id="nav-toggle" type="button" aria-expanded="false"
+              aria-controls="app-sidebar">Меню</button>
+      <div class="app-topbar-title">
+        <h1 id="app-title">Обзор сезона</h1>
+        <span class="badge badge-planned">Прототип</span>
+      </div>
+      <label class="demo-toggle">
+        <input type="checkbox" id="include-demo" checked>
+        Демо-данные
+      </label>
+      <button class="button button-primary button-small" type="button" data-go="monitoring"
+              data-scroll="observation-form-card">+ Наблюдение</button>
+    </header>
+
+    <main class="app-content">
+      <!-- ОБЗОР -->
+      <section class="panel" data-panel="overview" data-title="Обзор сезона" id="panel-overview">
+        <p class="panel-lead">Хозяйство: <b id="overview-farm">—</b>. Цифры с плашкой
+          «Демо» придуманы для показа — снимите галочку «Демо-данные» сверху, чтобы видеть
+          только свои записи.</p>
+        <div class="kpi-grid" id="overview-kpis"></div>
+        <div class="dash-grid">
+          <article class="card dash-wide">
+            <h2>Главный вопрос: даёт ли пасека прибавку семян?</h2>
+            <div id="overview-insight"></div>
+          </article>
+          <article class="card">
+            <h2>Следующие шаги</h2>
+            <div id="overview-steps"></div>
+          </article>
+          <article class="card dash-wide">
+            <h2>Участки</h2>
+            <div class="plot-rows" id="overview-plots"></div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Погода у поля</h2>
+              <span class="badge badge-external">Внешний источник</span></div>
+            <div id="overview-weather"></div>
+          </article>
+          <article class="card">
+            <h2>Активность опылителей</h2>
+            <div id="overview-activity"></div>
+          </article>
+          <article class="card">
+            <h2>Семена по участкам</h2>
+            <div id="overview-comparison"></div>
+          </article>
+          <article class="card">
+            <h2>Прогресс исследования</h2>
+            <div id="overview-progress"></div>
+          </article>
+          <article class="card dash-wide">
+            <div class="card-title-row"><h2>Последние наблюдения</h2>
+              <a class="tile-link" href="#monitoring">Весь журнал</a></div>
+            <div id="overview-recent"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- МОНИТОРИНГ ПОЛЯ -->
+      <section class="panel" data-panel="monitoring" data-title="Мониторинг поля" hidden>
+        <p class="panel-lead">Три участка с одинаковым эспарцетом, отличается только доступ
+          опылителей. Внесите наблюдение — оно сразу попадёт в анализ.</p>
+        <div class="card-grid three" id="plot-cards"></div>
+        <div class="monitoring-layout">
+          <article class="card" id="observation-form-card">
+          <h2>Добавить наблюдение</h2>
+          <form id="observation-form" novalidate>
+            <label>Участок
+              <select name="plotType" required>
+                <option value="open">Обычный участок</option>
+                <option value="apiary">Участок рядом с пасекой</option>
+                <option value="isolated">Контроль: доступ насекомых ограничен</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>Дата
+                <input type="date" name="date" required>
+              </label>
+              <label>Погода
+                <select name="weather" required>
+                  <option value="sunny">Солнечно</option>
+                  <option value="cloudy">Облачно</option>
+                  <option value="windy">Ветрено</option>
+                  <option value="rainy">Дождь</option>
+                </select>
+              </label>
+            </div>
+            <label>Посещения цветов насекомыми, за 10 минут
+              <input type="number" name="visitsPer10Min" min="0" max="500" step="1"
+                     inputmode="numeric">
+            </label>
+            <label>Бобов на одно соцветие, среднее
+              <input type="number" name="podsPerRaceme" min="0" max="100" step="0.1"
+                     inputmode="decimal">
+            </label>
+            <label>Собрано семян, г с 1 м²
+              <input type="number" name="seedsGramsPerM2" min="0" max="2000" step="0.1"
+                     inputmode="decimal">
+            </label>
+            <label>Цветение, % раскрытых соцветий
+              <input type="number" name="floweringPercent" min="0" max="100" step="1"
+                     inputmode="numeric">
+            </label>
+            <label>Заметка (необязательно)
+              <input type="text" name="note" maxlength="140"
+                     placeholder="Например: цветение 50%, рядом стадо">
+            </label>
+            <p class="form-hint">Заполните хотя бы одно измерение. Пустые поля не учитываются
+              в среднем.</p>
+            <p class="form-error" id="observation-error" role="alert"></p>
+            <button type="submit" class="button button-primary">Сохранить наблюдение</button>
+          </form>
+          <p class="small-note">Записи хранятся только в этом браузере (localStorage).</p>
+        </article>
+          <article class="card">
+        <div class="chart-header">
+          <h2>Журнал наблюдений</h2>
+          <button class="button button-ghost" id="clear-user-records" type="button">
+            Удалить мои записи
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>Дата</th><th>Участок</th><th>Погода</th><th>Посещ./10 мин</th>
+                <th>Бобов/соцв.</th><th>Семян, г/м²</th><th>Цветение, %</th><th>Источник</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+      </article>
+        </div>
+      </section>
+
+      <!-- РАЗВИТИЕ РАСТЕНИЙ -->
+      <section class="panel" data-panel="development" data-title="Развитие растений" hidden>
+        <p class="panel-lead">Ход цветения по участкам. Посещения пчёл сравнимы только в
+          одинаковой фазе цветения: на пике цветков больше, и посещений тоже.</p>
+        <article class="card">
+          <h2>Доля раскрытых соцветий</h2>
+          <div class="chart" id="development-chart"></div>
+        </article>
+        <article class="card">
+          <h2>Пик и окно массового цветения</h2>
+          <div class="table-wrap" id="development-peaks"></div>
+          <p class="small-note">Будущая модель зрения сможет оценивать фазу цветения по фото
+            (фаза 3). Пока фаза вносится вручную.</p>
+        </article>
+      </section>
+
+      <!-- AI-ЗРЕНИЕ -->
+      <section class="panel" data-panel="vision" data-title="AI-зрение" hidden>
+        <div class="notice notice-info">
+          <p><span class="badge badge-planned">В разработке</span>
+            <b>Статус модели: не подключена.</b> Детектор насекомых и бобов (YOLO) обучим на
+            фото с пилота 2027 года. Сейчас: заранее размеченные примеры и ручная разметка
+            ваших фото. Ручная проверка останется и после подключения модели — по ней мы
+            будем измерять точность.</p>
+        </div>
+        <div class="warning-banner" role="note">
+        <strong>Демо-анализ — это не результат научного измерения.</strong>
+        Настоящая модель компьютерного зрения пока не подключена. Для заранее заданных
+        примеров отметки подготовлены вручную, чтобы показать будущий интерфейс. Распознавать
+        вид каждой пчелы система не будет — только считать объекты.
+      </div>
+
+      <div class="vision-layout">
+        <article class="card">
+          <h2>1. Выберите материал</h2>
+          <div class="sample-buttons">
+            <button class="button button-secondary" data-sample="insects" type="button">
+              Пример: насекомые на цветах
+            </button>
+            <button class="button button-secondary" data-sample="pods" type="button">
+              Пример: бобы на соцветии
+            </button>
+          </div>
+          <label class="upload-label">
+            Или загрузите своё фото / видео с поля
+            <input type="file" id="vision-upload" accept="image/*,video/*">
+          </label>
+          <button class="button button-primary" id="analyze-button" type="button" disabled>
+            Проанализировать
+          </button>
+          <p class="small-note" id="vision-source-note">Материал не выбран.</p>
+        </article>
+
+        <article class="card vision-result">
+          <h2>2. Результат</h2>
+          <div class="vision-stage" id="vision-stage">
+            <p class="placeholder">Здесь появится изображение с отметками.</p>
+          </div>
+          <div class="counter-grid">
+            <div class="counter">
+              <span class="counter-label">Автоматический подсчёт</span>
+              <span class="counter-value" id="auto-count">—</span>
+            </div>
+            <label class="counter">
+              <span class="counter-label">Ручная проверка</span>
+              <input type="number" id="manual-count" min="0" step="1" inputmode="numeric">
+            </label>
+            <div class="counter">
+              <span class="counter-label">Расхождение</span>
+              <span class="counter-value" id="count-difference">—</span>
+            </div>
+          </div>
+          <div class="manual-tools" id="manual-tools" hidden>
+            <button class="button button-ghost" type="button" id="manual-minus">−1</button>
+            <button class="button button-ghost" type="button" id="manual-plus">+1</button>
+            <button class="button button-ghost" type="button" id="manual-reset">
+              Сбросить отметки
+            </button>
+          </div>
+          <p class="status-note" id="vision-status"></p>
+        </article>
+      </div>
+      </section>
+
+      <!-- AI-ВЫВОДЫ -->
+      <section class="panel" data-panel="insights" data-title="AI-выводы" hidden>
+        <p class="panel-lead">Выводы строятся правилами и статистикой по вашему журналу: эффект с
+          95 % интервалом, связи показателей, погода, качество данных. Это не нейросеть и не
+          доказательство: связь двух показателей не означает, что один вызывает другой.</p>
+        <div class="insight-grid" id="insights-list"></div>
+      </section>
+
+      <!-- СРАВНЕНИЕ УЧАСТКОВ -->
+      <section class="panel" data-panel="comparison" data-title="Сравнение участков" hidden>
+        <p class="panel-lead">Дизайн опыта: «с пасекой» против обычного показывает вклад ульев;
+          обычный против участка под сеткой — вклад всех опылителей.</p>
+        <article class="card" id="chart-card">
+          <div class="chart-header">
+            <h2>Сравнение участков</h2>
+            <label class="inline-label">Показатель
+              <select id="chart-metric">
+                <option value="visitsPer10Min">Посещения за 10 мин</option>
+                <option value="podsPerRaceme">Бобов на соцветие</option>
+                <option value="seedsGramsPerM2">Семян, г/м²</option>
+                <option value="floweringPercent">Цветение, %</option>
+              </select>
+            </label>
+          </div>
+          <div id="comparison-chart" class="chart"></div>
+          <p class="status-note" id="comparison-status"></p>
+        </article>
+        <article class="card">
+          <h2>Описательная статистика</h2>
+          <div class="table-wrap" id="comparison-stats"></div>
+        </article>
+        <div class="card-grid two" id="comparison-effects"></div>
+        <article class="card">
+          <div class="chart-header">
+            <h2>История анализов</h2>
+            <button class="button button-ghost button-small" type="button" id="analysis-save">
+              Сохранить в историю</button>
+          </div>
+          <p class="small-note" id="analysis-save-status" aria-live="polite"></p>
+          <div id="analysis-history"></div>
+        </article>
+      </section>
+
+      <!-- УРОЖАЙ СЕМЯН -->
+      <section class="panel" data-panel="yield" data-title="Урожай семян" hidden>
+        <p class="panel-lead">Масса семян — главный показатель гипотезы. Больше посещений или
+          бобов ещё не значит больше семян: решает только взвешивание урожая.</p>
+        <article class="card">
+          <h2>Семена по участкам</h2>
+          <div class="table-wrap" id="yield-table"></div>
+        </article>
+        <div class="card-grid two">
+          <article class="card" id="yield-effect-apiary"></article>
+          <article class="card" id="yield-effect-pollinators"></article>
+        </div>
+        <article class="card">
+          <div class="chart-header">
+            <h2>Прогноз урожая</h2>
+            <span class="badge badge-planned">В разработке</span>
+          </div>
+          <p>Модель прогноза появится после сезона проверенных данных (фаза 4). До этого
+            показываем только измеренную разницу с интервалом — без экстраполяции.</p>
+          <button class="button button-secondary" type="button" id="yield-to-economics">
+            Передать эффект в экономику</button>
+        </article>
+      </section>
+
+      <!-- ЭКОНОМИКА -->
+      <section class="panel" data-panel="economics" data-title="Экономика хозяйства" hidden>
+        <p class="panel-lead">Два сценария семенного участка. Денежные результаты — формулы,
+          без AI. Пояснение ниже только называет главные факторы.</p>
+        <div class="economics-layout">
+          <form class="card" id="economics-form">
+            <p class="badge badge-demo" id="economics-example-badge">Демо-пример, не реальные цены</p>
+            <fieldset>
+              <legend>Участок и семена</legend>
+              <label>Площадь семенного участка, га
+                <input type="number" name="areaHa" min="0" step="any" inputmode="decimal"></label>
+              <label>Урожай семян без пасеки, кг/га
+                <input type="number" name="baseSeedYieldKgPerHa" min="0" step="any" inputmode="decimal"></label>
+              <label>Цена семян, сом/кг
+                <input type="number" name="seedPricePerKg" min="0" step="any" inputmode="decimal"></label>
+              <label>Прибавка семян с пасекой, % (допущение)
+                <input type="number" name="seedUpliftPercent" step="any" inputmode="decimal"></label>
+              <label>Расходы на выращивание, сом/га
+                <input type="number" name="growingCostPerHa" min="0" step="any" inputmode="decimal"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Пасека</legend>
+              <div class="form-row">
+                <label>Мёд, кг
+                  <input type="number" name="honeyKg" min="0" step="any" inputmode="decimal"></label>
+                <label>Цена мёда, сом/кг
+                  <input type="number" name="honeyPricePerKg" min="0" step="any" inputmode="decimal"></label>
+              </div>
+              <label>Ульи (аренда или амортизация), сом
+                <input type="number" name="hiveCost" min="0" step="any" inputmode="decimal"></label>
+              <div class="form-row">
+                <label>Перевозка, сом
+                  <input type="number" name="transportCost" min="0" step="any" inputmode="decimal"></label>
+                <label>Работа, сом
+                  <input type="number" name="laborCost" min="0" step="any" inputmode="decimal"></label>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button class="button button-ghost" type="button" id="economics-clear">Очистить</button>
+              <button class="button button-ghost" type="button" id="economics-example">Вернуть пример</button>
+            </div>
+          </form>
+          <div class="economics-results">
+            <article class="card">
+              <h2>Сравнение сценариев</h2>
+              <div class="table-wrap" id="economics-table"></div>
+            </article>
+            <article class="card">
+              <h2>Безубыточность</h2>
+              <div class="kpi-grid two" id="economics-break-even"></div>
+              <div id="economics-range"></div>
+            </article>
+            <article class="card">
+              <h2>Что влияет сильнее всего</h2>
+              <ul class="explain-list" id="economics-explanation"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- СИМУЛЯЦИЯ -->
+      <section class="panel" data-panel="simulation" data-title="Симуляция сезона" hidden>
+        <p><span class="badge badge-model">Модель</span></p>
+        <div class="warning-banner" role="note">
+        <strong>Это модель-иллюстрация, а не прогноз.</strong>
+        Коэффициенты условные. Симуляция показывает механизм: пчела посещает цветок → цветок
+        опыляется → появляется боб с семенем. Сколько семян даст пасека на самом деле, покажет
+        только полевое сравнение.
+      </div>
+
+      <div class="sim-layout">
+        <article class="card sim-field-card">
+          <div class="sim-toolbar">
+            <button class="button button-primary" type="button" id="sim-run-button">
+              ▶ Запустить
+            </button>
+            <button class="button button-ghost" type="button" id="sim-reset-button">
+              Новый сезон
+            </button>
+            <label class="inline-label sim-inline">Скорость
+              <select id="sim-speed">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="inline-label sim-inline">Ульев у участка:
+              <output id="sim-hive-output">3</output>
+              <input type="range" id="sim-hive-range" min="0" max="6" step="1">
+            </label>
+          </div>
+          <p class="sim-status" id="sim-status" aria-live="polite"></p>
+          <canvas id="sim-canvas" class="sim-canvas"
+                  aria-label="Поле с тремя участками эспарцета, ульями и пчёлами"></canvas>
+          <p class="small-note">1 точка ≈ 1 пчела-сборщица. Цвет соцветия — состояние его
+            цветков. Нажмите на соцветие, чтобы рассмотреть его.</p>
+          <div class="sim-events">
+            <p class="sim-events-title">Вызвать событие:</p>
+            <div class="sim-event-buttons" id="sim-event-buttons"></div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="sim-random-events" checked>
+              Случайные события погоды
+            </label>
+          </div>
+        </article>
+
+        <div class="sim-side">
+          <article class="card">
+            <h2>Соцветие крупным планом</h2>
+            <div id="sim-inspector"></div>
+          </article>
+          <article class="card">
+            <h2>Что произошло</h2>
+            <ul class="sim-log" id="sim-log"></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="sim-plot-stats" id="sim-plot-stats"></div>
+
+      <article class="card" id="sim-harvest-card" hidden>
+        <h2>Итог сезона: семена по участкам</h2>
+        <div id="sim-harvest"></div>
+      </article>
+      </section>
+
+      <!-- БЮДЖЕТ -->
+      <section class="panel" data-panel="budget" data-title="Бюджет пилота" hidden>
+        <p class="lead">
+        Смета пилота: одно хозяйство-партнёр, три участка (обычный, с пасекой, под сеткой),
+        один сезон цветения. Цены — ориентиры рынка Кыргызстана; чего нет на местном рынке,
+        взято из Китая. Курс: <span id="budget-rate">—</span> сом за $1 (НБ КР, 01.12.2026).
+      </p>
+
+      <div class="card-grid two budget-totals">
+        <article class="card">
+          <p class="small-note">Минимальный пилот</p>
+          <p class="budget-amount" id="budget-total-minimal">—</p>
+          <p class="small-note" id="budget-usd-minimal">—</p>
+        </article>
+        <article class="card highlight-card">
+          <p class="small-note">Полный пилот</p>
+          <p class="budget-amount" id="budget-total-full">—</p>
+          <p class="small-note" id="budget-usd-full">—</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="budget-switch" role="group" aria-label="Сценарий сметы">
+          <button class="button button-ghost" type="button" data-scenario="minimal"
+                  aria-pressed="true">Минимальный пилот</button>
+          <button class="button button-ghost" type="button" data-scenario="full"
+                  aria-pressed="false">Полный пилот</button>
+        </div>
+        <p class="small-note" id="budget-scenario-note"></p>
+        <div class="table-wrap">
+          <table class="records-table budget-table">
+            <thead>
+              <tr>
+                <th>Статья</th><th>Кол-во</th><th>Цена за ед.</th><th>Сумма</th>
+                <th>Источник цены</th>
+              </tr>
+            </thead>
+            <tbody id="budget-rows"></tbody>
+          </table>
+        </div>
+        <p class="small-note">
+          Цены собраны в ноябре–декабре 2026 из объявлений и новостей, а не из счетов
+          поставщиков. Земля под пилот — у хозяйства-партнёра, аренда не учтена: открытых
+          ставок аренды за гектар мы не нашли. Перед покупкой цены нужно уточнить.
+        </p>
+      </article>
+      </section>
+
+      <!-- ИСТОЧНИКИ -->
+      <section class="panel" data-panel="sources" data-title="Источники и ограничения" hidden>
+        <article class="card highlight-card">
+        <p><strong>Влияние пасеки на урожай семян эспарцета в условиях Кыргызстана ещё нужно
+          проверить.</strong></p>
+      </article>
+      <div class="card-grid two">
+        <article class="card">
+          <h2>Источники</h2>
+          <ul class="source-list">
+            <li>
+              <a href="https://www.akchabar.kg/en/news/v-kirgizstane-nachati-raboti-po-posevu-semyan-pastbishchnikh-trav-waishbuxshdustmf"
+                 target="_blank" rel="noopener noreferrer">Akchabar: в Кыргызстане начаты
+                работы по посеву семян пастбищных трав</a>
+              <span>Закупка семян и посевные работы.</span>
+            </li>
+            <li>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4596305/"
+                 target="_blank" rel="noopener noreferrer">PMC4596305: исследование
+                самоопыления эспарцета</a>
+              <span>Почему важно, кто опыляет цветы.</span>
+            </li>
+            <li>
+              <a href="https://kyrgyzstan.un.org/sites/default/files/2022-03/EO4SD_condition_maps_ver2.5_ORANGE.pdf"
+                 target="_blank" rel="noopener noreferrer">ООН / EO4SD: карты состояния
+                пастбищ Кыргызстана (PDF)</a>
+              <span>Спутниковая оценка состояния пастбищ.</span>
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Ограничения</h2>
+          <ul class="limit-list">
+            <li>Данные о деградации пастбищ зависят от года, сезона и метода оценки. Часто
+              встречающаяся оценка «70%» — старая и не является точным современным
+              показателем для всех пастбищ страны.</li>
+            <li>Демонстрационные записи и примеры в калькуляторе придуманы для показа
+              интерфейса и не являются измерениями.</li>
+            <li>Модель компьютерного зрения не подключена; демо-отметки подготовлены
+              вручную.</li>
+            <li>Один сезон и несколько участков не дают окончательного вывода: нужны повторы,
+              погодные поправки и статистическая проверка.</li>
+          </ul>
+        </article>
+      </div>
+      </section>
+
+      <!-- ОТЧЁТЫ -->
+      <section class="panel" data-panel="reports" data-title="Отчёты" hidden>
+        <div class="report-actions">
+          <button class="button button-primary" type="button" id="report-print">
+            Печать / сохранить PDF</button>
+          <button class="button button-ghost" type="button" id="export-csv">Экспорт CSV</button>
+          <button class="button button-ghost" type="button" id="export-json">
+            Резервная копия (JSON)</button>
+          <label class="button button-ghost file-button">Загрузить копию
+            <input type="file" id="import-json" accept="application/json,.json"></label>
+        </div>
+        <p class="small-note" id="import-status" aria-live="polite"></p>
+        <article class="card report" id="report-preview"></article>
+      </section>
+
+      <!-- НАСТРОЙКИ -->
+      <section class="panel" data-panel="settings" data-title="Настройки" hidden>
+        <div class="card-grid two">
+          <form class="card" id="settings-form" novalidate>
+            <h2>Хозяйство</h2>
+            <label>Название
+              <input type="text" name="farmName" maxlength="80" required></label>
+            <label>Регион
+              <input type="text" name="region" maxlength="120"></label>
+            <div class="form-row">
+              <label>Широта поля
+                <input type="text" name="latitude" inputmode="decimal"></label>
+              <label>Долгота поля
+                <input type="text" name="longitude" inputmode="decimal"></label>
+            </div>
+            <p class="small-note">Координаты отправляются в Open-Meteo только для прогноза
+              погоды. Указывайте точку поля, не адрес дома.</p>
+            <p class="status-note" id="settings-status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Сохранить</button>
+              <button class="button button-ghost" type="button" id="settings-reset">
+                По умолчанию</button>
+            </div>
+          </form>
+          <article class="card">
+            <h2>Данные</h2>
+            <p>Все записи хранятся в localStorage этого браузера. Аккаунты и сервер появятся в
+              фазе 2 — тогда резервную копию можно будет загрузить в кабинет.</p>
+            <div class="form-actions">
+              <button class="button button-ghost" type="button" id="settings-delete-records">
+                Удалить мои наблюдения</button>
+              <button class="button button-ghost" type="button" id="settings-delete-history">
+                Очистить историю анализов</button>
+            </div>
+            <h2 class="settings-subtitle">Подписка</h2>
+            <p>Демо-доступ без регистрации. Планы и цены — на странице
+              <a href="pricing.html">«Цены»</a>.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="app-bottom-nav" aria-label="Быстрые разделы">
+    <a href="#overview" data-route="overview">Обзор</a>
+    <a href="#monitoring" data-route="monitoring">Поле</a>
+    <a href="#insights" data-route="insights">Выводы</a>
+    <a href="#yield" data-route="yield">Урожай</a>
+  </nav>
+
+  <script src="js/format.js"></script>
+  <script src="js/observation-store.js"></script>
+  <script src="js/comparison-chart.js"></script>
+  <script src="js/comparison.js"></script>
+  <script src="js/analytics/statistics.js"></script>
+  <script src="js/analytics/effect-analysis.js"></script>
+  <script src="js/analytics/insights-engine.js"></script>
+  <script src="js/analytics/season-advisor.js"></script>
+  <script src="js/analytics/analysis-history.js"></script>
+  <script src="js/app/ui.js"></script>
+  <script src="js/app/settings-store.js"></script>
+  <script src="js/app/router.js"></script>
+  <script src="js/app/weather.js"></script>
+  <script src="js/app/dashboard.js"></script>
+  <script src="js/app/insights-page.js"></script>
+  <script src="js/app/comparison-page.js"></script>
+  <script src="js/app/development-page.js"></script>
+  <script src="js/app/yield-page.js"></script>
+  <script src="js/app/economics.js"></script>
+  <script src="js/app/reports.js"></script>
+  <script src="js/app/settings-page.js"></script>
+  <script src="js/simulation/model.js"></script>
+  <script src="js/simulation/events.js"></script>
+  <script src="js/simulation/renderer.js"></script>
+  <script src="js/simulation/panels.js"></script>
+  <script src="js/simulation/controller.js"></script>
+  <script src="js/vision-demo.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/app/app-main.js"></script>
+</body>
+</html>

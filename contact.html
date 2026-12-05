@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Sainfoin AI</title>
+  <meta name="description" content="Заявка на пилот Sainfoin AI для фермеров, пасечников и организаций.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Контакты — Sainfoin AI">
+  <meta property="og:description" content="Заявка на пилот Sainfoin AI для фермеров, пасечников и организаций.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <header class="site-header" data-site-header></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Контакты</span>
+        <h1>Заявка на пилот или разговор о сотрудничестве</h1>
+        <p class="lead">Ищем три хозяйства с эспарцетом на семена, пасечников рядом с ними и
+          организации, которым нужны проверяемые данные.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="card">
+          <form id="lead-form" class="lead-form" novalidate>
+            <fieldset>
+              <legend>Кто вы</legend>
+              <div class="role-switch">
+                <label><input type="radio" name="role" value="farmer" checked> Фермер</label>
+                <label><input type="radio" name="role" value="beekeeper"> Пасечник</label>
+                <label><input type="radio" name="role" value="organization"> Организация</label>
+              </div>
+            </fieldset>
+            <label>Имя или название организации
+              <input type="text" name="name" maxlength="120" autocomplete="name" required></label>
+            <label>Регион
+              <input type="text" name="region" maxlength="120" placeholder="Например: Суусамыр"></label>
+            <label>Площадь эспарцета, га (если есть)
+              <input type="text" name="areaHa" inputmode="decimal"></label>
+            <label>Телефон или e-mail
+              <input type="text" name="contact" maxlength="120" autocomplete="tel" required></label>
+            <label>Комментарий
+              <textarea name="comment" maxlength="1000"></textarea></label>
+            <p class="form-error" id="lead-error" role="alert"></p>
+            <button class="button button-primary" type="submit">Отправить заявку</button>
+            <p class="small-note">Прототип: отправка на сервер ещё не подключена, заявка
+              сохранится только в этом браузере.</p>
+          </form>
+          <div id="lead-success" class="lead-success" hidden>
+            <h2>Заявка сохранена</h2>
+            <p>В прототипе она хранится только в вашем браузере и до команды не дойдёт
+              автоматически. Сервер приёма заявок появится в фазе 2.</p>
+            <a class="button button-ghost" href="app.html#overview">Пока посмотреть демо</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="title">Что будет дальше</h2>
+          <ol class="check-list">
+            <li>Созвон 20 минут: участок, сроки цветения, ульи рядом.</li>
+            <li>Визит в поле и разметка трёх участков до начала цветения.</li>
+            <li>Доступ в кабинет и короткое обучение наблюдателя.</li>
+            <li>Отчёт сезона после уборки — вам и, с вашего согласия, программе пересева.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+  <script src="js/site/layout.js"></script>
+  <script src="js/site/lead-form.js"></script>
+</body>
+</html>

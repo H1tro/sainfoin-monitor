@@ -13,12 +13,37 @@ const Format = (() => {
     return Number.isFinite(value) ? `${moneyFormatter.format(value)} сом` : '—';
   }
 
+  function formatPercent(value) {
+    return Number.isFinite(value) ? `${numberFormatter.format(value)} %` : '—';
+  }
+
+  function formatSignedPercent(value) {
+    if (!Number.isFinite(value)) {
+      return '—';
+    }
+    const sign = value > 0 ? '+' : '';
+    return `${sign}${numberFormatter.format(value)} %`;
+  }
+
+  // Русское склонение: pluralize(5, ['запись', 'записи', 'записей']) → 'записей'.
+  function pluralize(count, [one, few, many]) {
+    const lastTwoDigits = Math.abs(count) % 100;
+    const lastDigit = lastTwoDigits % 10;
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+      return many;
+    }
+    if (lastDigit === 1) {
+      return one;
+    }
+    return lastDigit >= 2 && lastDigit <= 4 ? few : many;
+  }
+
   function formatDate(isoDate) {
     const [year, month, day] = isoDate.split('-');
     return `${day}.${month}.${year}`;
   }
 
-  return { formatNumber, formatSom, formatDate };
+  return { formatNumber, formatSom, formatDate, formatPercent, formatSignedPercent, pluralize };
 })();
 
 // Справочники предметной области: типы участков, погода, измеряемые показатели.
@@ -55,6 +80,7 @@ const Domain = (() => {
     visitsPer10Min: { label: 'Посещения цветов за 10 мин', shortLabel: 'посещ./10 мин' },
     podsPerRaceme: { label: 'Бобов на соцветие', shortLabel: 'бобов/соцв.' },
     seedsGramsPerM2: { label: 'Семян, г с 1 м²', shortLabel: 'г/м²' },
+    floweringPercent: { label: 'Цветение, % раскрытых соцветий', shortLabel: '% цветения' },
   };
 
   return { PLOT_TYPES, WEATHER_LABELS, METRICS };
