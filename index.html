@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эспарцет + мёд — Sainfoin Monitor</title>
+  <meta name="description"
+        content="STEM-проект: проверяем, повышает ли пасека рядом с эспарцетом урожай семян.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🐝</span>
+      <div>
+        <p class="brand-title">Эспарцет + мёд</p>
+        <p class="brand-subtitle">Sainfoin Monitor · STEM-проект</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab" role="tab" data-tab="home">Главная</button>
+      <button class="tab" role="tab" data-tab="field">Полевое сравнение</button>
+      <button class="tab" role="tab" data-tab="vision">Компьютерное зрение</button>
+      <button class="tab" role="tab" data-tab="calculator">Калькулятор</button>
+      <button class="tab" role="tab" data-tab="sources">Источники</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ГЛАВНАЯ -->
+    <section class="panel" id="panel-home" role="tabpanel" data-panel="home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Гипотеза, а не готовый результат</p>
+          <h1>Повышает ли пасека рядом с эспарцетом урожай семян?</h1>
+          <p class="lead">
+            В Кыргызстане восстанавливают деградировавшие пастбища посевом многолетних трав,
+            в том числе эспарцета. Семян нужно много. Мы проверяем простую идею: если поставить
+            ульи рядом с цветущим эспарцетом, пчёлы могут лучше опылять цветы — и семян станет
+            больше.
+          </p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-go="field" data-scroll="chart-card">
+              Посмотреть данные
+            </button>
+            <button class="button button-secondary" data-go="field"
+                    data-scroll="observation-form-card">
+              Добавить наблюдение
+            </button>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <svg id="project-illustration" viewBox="0 0 800 460" role="img"
+               aria-labelledby="illustration-title illustration-desc">
+            <title id="illustration-title">Иллюстрация проекта</title>
+            <desc id="illustration-desc">
+              Горное пастбище Кыргызстана: снежные вершины, участок цветущего розового
+              эспарцета, улей с пчёлами и фермер в калпаке с мешком семян.
+            </desc>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfe8f2"/>
+                <stop offset="1" stop-color="#f7f4ea"/>
+              </linearGradient>
+              <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fb35a"/>
+                <stop offset="1" stop-color="#5f8a3c"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="800" height="460" fill="url(#sky)"/>
+            <circle cx="650" cy="80" r="38" fill="#f2c94c"/>
+
+            <!-- Горы -->
+            <polygon points="0,260 120,120 230,250" fill="#7d93a3"/>
+            <polygon points="150,260 330,70 520,260" fill="#6a8293"/>
+            <polygon points="420,260 600,110 800,250 800,260" fill="#7d93a3"/>
+            <polygon points="330,70 290,112 312,106 330,124 350,104 372,114" fill="#ffffff"/>
+            <polygon points="120,120 95,150 112,146 124,158 140,144" fill="#ffffff"/>
+            <polygon points="600,110 572,138 592,134 604,148 620,134 632,138" fill="#ffffff"/>
+
+            <!-- Холмы пастбища -->
+            <path d="M0,250 C150,215 300,270 450,240 C600,212 700,250 800,236 L800,460 L0,460 Z"
+                  fill="#a9c77a"/>
+            <path d="M0,300 C200,270 380,320 560,292 C680,274 740,290 800,284 L800,460 L0,460 Z"
+                  fill="url(#meadow)"/>
+
+            <!-- Участок эспарцета (цветы рисует js/illustration.js) -->
+            <rect x="300" y="318" width="470" height="126" rx="10" fill="#6c9a43"
+                  stroke="#4d7330" stroke-dasharray="6 6" stroke-width="2"/>
+            <g id="sainfoin-field"></g>
+
+            <!-- Улей -->
+            <g transform="translate(190 300)">
+              <rect x="-4" y="92" width="8" height="30" fill="#6b4a2b"/>
+              <rect x="76" y="92" width="8" height="30" fill="#6b4a2b"/>
+              <rect x="-10" y="84" width="100" height="10" fill="#7c5631"/>
+              <rect x="0" y="44" width="80" height="40" rx="3" fill="#e0a63a"/>
+              <rect x="0" y="8" width="80" height="36" rx="3" fill="#d9952a"/>
+              <rect x="28" y="72" width="24" height="6" rx="3" fill="#3b2a17"/>
+              <polygon points="-8,10 40,-14 88,10" fill="#a4482f"/>
+            </g>
+
+            <!-- Пчёлы -->
+            <g class="bee bee-1" transform="translate(300 300)"><use href="#bee-shape"/></g>
+            <g class="bee bee-2" transform="translate(380 340)"><use href="#bee-shape"/></g>
+            <g class="bee bee-3" transform="translate(470 320)"><use href="#bee-shape"/></g>
+            <g class="bee bee-4" transform="translate(250 270)"><use href="#bee-shape"/></g>
+            <defs>
+              <g id="bee-shape">
+                <ellipse cx="-3" cy="-7" rx="6" ry="5" fill="#ffffff" opacity="0.85"/>
+                <ellipse cx="4" cy="-7" rx="6" ry="5" fill="#ffffff" opacity="0.85"/>
+                <ellipse cx="0" cy="0" rx="10" ry="7" fill="#f2b632"/>
+                <rect x="-3" y="-7" width="3" height="14" fill="#2b2116"/>
+                <rect x="3" y="-6" width="3" height="12" fill="#2b2116"/>
+                <circle cx="10" cy="0" r="4" fill="#2b2116"/>
+              </g>
+            </defs>
+
+            <!-- Фермер -->
+            <g transform="translate(90 292)">
+              <rect x="-11" y="88" width="9" height="40" rx="3" fill="#3d4a5c"/>
+              <rect x="3" y="88" width="9" height="40" rx="3" fill="#3d4a5c"/>
+              <rect x="-17" y="34" width="35" height="60" rx="10" fill="#2f6b4f"/>
+              <rect x="16" y="40" width="9" height="40" rx="4" fill="#2f6b4f"/>
+              <rect x="-25" y="40" width="9" height="36" rx="4" fill="#2f6b4f"/>
+              <circle cx="0" cy="20" r="14" fill="#c98f62"/>
+              <!-- Калпак -->
+              <path d="M-15,12 L-9,-14 Q0,-20 9,-14 L15,12 Z" fill="#f4efe2" stroke="#2b2b2b"
+                    stroke-width="1.5"/>
+              <path d="M-15,12 L-9,4 L9,4 L15,12 Z" fill="#2b2b2b"/>
+              <!-- Мешок семян -->
+              <path d="M22,70 Q20,52 32,50 L44,50 Q56,52 54,70 L56,100 Q38,108 20,100 Z"
+                    fill="#d8c08f" stroke="#a88d5a" stroke-width="2"/>
+              <text x="38" y="88" text-anchor="middle" font-size="11" fill="#6b5530"
+                    font-family="sans-serif">семена</text>
+            </g>
+          </svg>
+          <figcaption>Собственная векторная иллюстрация проекта</figcaption>
+        </figure>
+      </div>
+
+      <div class="card-grid three">
+        <article class="card">
+          <h3>Проблема</h3>
+          <p>
+            Часть пастбищ Кыргызстана деградирована. Для восстановления нужны семена
+            пастбищных трав, а их производство ограничено.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Идея</h3>
+          <p>
+            Эспарцет — бобовое растение, которое посещают пчёлы. Пасека рядом с участком может
+            помочь опылению. Насколько — пока неизвестно, это мы и проверяем.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Польза для обоих</h3>
+          <p>
+            <strong>Пасечник</strong> получает медоносное пастбище и мёд.
+            <strong>Фермер</strong> — возможно, больше семян для посева.
+            Выгоду покажет только сравнение участков.
+          </p>
+        </article>
+      </div>
+
+      <article class="card method-card">
+        <h2>Как мы проверяем гипотезу</h2>
+        <ol class="steps">
+          <li><strong>Три участка.</strong> Обычный, рядом с пасекой и контрольный, где
+            доступ насекомых ограничен сеткой.</li>
+          <li><strong>Одинаковые наблюдения.</strong> Посещения цветов, бобы на соцветие,
+            масса семян, дата и погода.</li>
+          <li><strong>Камера в помощь.</strong> Фото и видео помогают считать насекомых и
+            бобы, а человек проверяет подсчёт.</li>
+          <li><strong>Сравнение.</strong> Вывод делаем только после сезона наблюдений и
+            статистической проверки.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ПОЛЕВОЕ СРАВНЕНИЕ -->
+    <section class="panel" id="panel-field" role="tabpanel" data-panel="field" hidden>
+      <h1>Полевое сравнение</h1>
+      <p class="lead">
+        Три типа участков с одинаковым эспарцетом. Отличается только доступ опылителей.
+        Ниже — данные наблюдения и их сравнение.
+      </p>
+
+      <div class="card-grid three" id="plot-cards"></div>
+
+      <div class="field-layout">
+        <article class="card" id="observation-form-card">
+          <h2>Добавить наблюдение</h2>
+          <form id="observation-form" novalidate>
+            <label>Участок
+              <select name="plotType" required>
+                <option value="open">Обычный участок</option>
+                <option value="apiary">Участок рядом с пасекой</option>
+                <option value="isolated">Контроль: доступ насекомых ограничен</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>Дата
+                <input type="date" name="date" required>
+              </label>
+              <label>Погода
+                <select name="weather" required>
+                  <option value="sunny">Солнечно</option>
+                  <option value="cloudy">Облачно</option>
+                  <option value="windy">Ветрено</option>
+                  <option value="rainy">Дождь</option>
+                </select>
+              </label>
+            </div>
+            <label>Посещения цветов насекомыми, за 10 минут
+              <input type="number" name="visitsPer10Min" min="0" max="500" step="1"
+                     inputmode="numeric">
+            </label>
+            <label>Бобов на одно соцветие, среднее
+              <input type="number" name="podsPerRaceme" min="0" max="100" step="0.1"
+                     inputmode="decimal">
+            </label>
+            <label>Собрано семян, г с 1 м²
+              <input type="number" name="seedsGramsPerM2" min="0" max="2000" step="0.1"
+                     inputmode="decimal">
+            </label>
+            <label>Заметка (необязательно)
+              <input type="text" name="note" maxlength="140"
+                     placeholder="Например: цветение 50%, рядом стадо">
+            </label>
+            <p class="form-hint">Заполните хотя бы одно измерение. Пустые поля не учитываются
+              в среднем.</p>
+            <p class="form-error" id="observation-error" role="alert"></p>
+            <button type="submit" class="button button-primary">Сохранить наблюдение</button>
+          </form>
+          <p class="small-note">Записи хранятся только в этом браузере (localStorage).</p>
+        </article>
+
+        <article class="card" id="chart-card">
+          <div class="chart-header">
+            <h2>Сравнение участков</h2>
+            <label class="inline-label">Показатель
+              <select id="chart-metric">
+                <option value="visitsPer10Min">Посещения за 10 мин</option>
+                <option value="podsPerRaceme">Бобов на соцветие</option>
+                <option value="seedsGramsPerM2">Семян, г/м²</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-demo" checked>
+            Учитывать демонстрационные записи
+          </label>
+          <div id="comparison-chart" class="chart"></div>
+          <p class="status-note" id="comparison-status"></p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="chart-header">
+          <h2>Журнал наблюдений</h2>
+          <button class="button button-ghost" id="clear-user-records" type="button">
+            Удалить мои записи
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>Дата</th><th>Участок</th><th>Погода</th><th>Посещ./10 мин</th>
+                <th>Бобов/соцв.</th><th>Семян, г/м²</th><th>Источник</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- КОМПЬЮТЕРНОЕ ЗРЕНИЕ -->
+    <section class="panel" id="panel-vision" role="tabpanel" data-panel="vision" hidden>
+      <h1>Компьютерное зрение: демонстрация</h1>
+      <div class="warning-banner" role="note">
+        <strong>Демо-анализ — это не результат научного измерения.</strong>
+        Настоящая модель компьютерного зрения пока не подключена. Для заранее заданных
+        примеров отметки подготовлены вручную, чтобы показать будущий интерфейс. Распознавать
+        вид каждой пчелы система не будет — только считать объекты.
+      </div>
+
+      <div class="vision-layout">
+        <article class="card">
+          <h2>1. Выберите материал</h2>
+          <div class="sample-buttons">
+            <button class="button button-secondary" data-sample="insects" type="button">
+              Пример: насекомые на цветах
+            </button>
+            <button class="button button-secondary" data-sample="pods" type="button">
+              Пример: бобы на соцветии
+            </button>
+          </div>
+          <label class="upload-label">
+            Или загрузите своё фото / видео с поля
+            <input type="file" id="vision-upload" accept="image/*,video/*">
+          </label>
+          <button class="button button-primary" id="analyze-button" type="button" disabled>
+            Проанализировать
+          </button>
+          <p class="small-note" id="vision-source-note">Материал не выбран.</p>
+        </article>
+
+        <article class="card vision-result">
+          <h2>2. Результат</h2>
+          <div class="vision-stage" id="vision-stage">
+            <p class="placeholder">Здесь появится изображение с отметками.</p>
+          </div>
+          <div class="counter-grid">
+            <div class="counter">
+              <span class="counter-label">Автоматический подсчёт</span>
+              <span class="counter-value" id="auto-count">—</span>
+            </div>
+            <label class="counter">
+              <span class="counter-label">Ручная проверка</span>
+              <input type="number" id="manual-count" min="0" step="1" inputmode="numeric">
+            </label>
+            <div class="counter">
+              <span class="counter-label">Расхождение</span>
+              <span class="counter-value" id="count-difference">—</span>
+            </div>
+          </div>
+          <div class="manual-tools" id="manual-tools" hidden>
+            <button class="button button-ghost" type="button" id="manual-minus">−1</button>
+            <button class="button button-ghost" type="button" id="manual-plus">+1</button>
+            <button class="button button-ghost" type="button" id="manual-reset">
+              Сбросить отметки
+            </button>
+          </div>
+          <p class="status-note" id="vision-status"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <section class="panel" id="panel-calculator" role="tabpanel" data-panel="calculator"
+             hidden>
+      <h1>Экономический калькулятор</h1>
+      <p class="lead">
+        Оцените выручку и расходы для одного участка с пасекой. Стартовые числа — только
+        <strong>пример для демонстрации</strong>, это не реальные цены и не прогноз.
+      </p>
+
+      <div class="calculator-layout">
+        <form class="card" id="calculator-form">
+          <p class="example-badge" id="example-badge">Пример для демонстрации</p>
+          <fieldset>
+            <legend>Семена эспарцета</legend>
+            <label>Урожай семян с участка, кг
+              <input type="number" name="seedYieldKg" min="0" step="any" inputmode="decimal">
+            </label>
+            <label>Цена семян, сом за кг
+              <input type="number" name="seedPricePerKg" min="0" step="any"
+                     inputmode="decimal">
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Мёд</legend>
+            <label>Количество мёда, кг
+              <input type="number" name="honeyKg" min="0" step="any" inputmode="decimal">
+            </label>
+            <label>Цена мёда, сом за кг
+              <input type="number" name="honeyPricePerKg" min="0" step="any"
+                     inputmode="decimal">
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Расходы, сом</legend>
+            <label>Ульи
+              <input type="number" name="hiveCost" min="0" step="any" inputmode="decimal">
+            </label>
+            <label>Перевозка
+              <input type="number" name="transportCost" min="0" step="any"
+                     inputmode="decimal">
+            </label>
+            <label>Работа
+              <input type="number" name="laborCost" min="0" step="any" inputmode="decimal">
+            </label>
+          </fieldset>
+          <div class="form-actions">
+            <button class="button button-ghost" type="button" id="calculator-clear">
+              Очистить поля
+            </button>
+            <button class="button button-ghost" type="button" id="calculator-example">
+              Вернуть пример
+            </button>
+          </div>
+        </form>
+
+        <article class="card">
+          <h2>Расчёт</h2>
+          <dl class="result-list">
+            <div><dt>Выручка от семян</dt><dd id="seed-revenue">—</dd></div>
+            <div><dt>Выручка от мёда</dt><dd id="honey-revenue">—</dd></div>
+            <div class="result-total"><dt>Выручка всего</dt><dd id="total-revenue">—</dd></div>
+            <div><dt>Расходы всего</dt><dd id="total-cost">—</dd></div>
+            <div class="result-total"><dt>Разница</dt><dd id="net-result">—</dd></div>
+          </dl>
+          <div class="balance-bar" id="balance-bar" aria-hidden="true">
+            <div class="balance-revenue" id="balance-revenue"></div>
+            <div class="balance-cost" id="balance-cost"></div>
+          </div>
+          <p class="small-note">
+            Чтобы понять эффект пасеки, сравните этот расчёт с участком без пасеки: прибавка
+            урожая семян пока неизвестна и должна прийти из полевых данных.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ИСТОЧНИКИ -->
+    <section class="panel" id="panel-sources" role="tabpanel" data-panel="sources" hidden>
+      <h1>Источники и ограничения</h1>
+      <article class="card highlight-card">
+        <p><strong>Влияние пасеки на урожай семян эспарцета в условиях Кыргызстана ещё нужно
+          проверить.</strong></p>
+      </article>
+      <div class="card-grid two">
+        <article class="card">
+          <h2>Источники</h2>
+          <ul class="source-list">
+            <li>
+              <a href="https://www.akchabar.kg/en/news/v-kirgizstane-nachati-raboti-po-posevu-semyan-pastbishchnikh-trav-waishbuxshdustmf"
+                 target="_blank" rel="noopener noreferrer">Akchabar: в Кыргызстане начаты
+                работы по посеву семян пастбищных трав</a>
+              <span>Закупка семян и посевные работы.</span>
+            </li>
+            <li>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4596305/"
+                 target="_blank" rel="noopener noreferrer">PMC4596305: исследование
+                самоопыления эспарцета</a>
+              <span>Почему важно, кто опыляет цветы.</span>
+            </li>
+            <li>
+              <a href="https://kyrgyzstan.un.org/sites/default/files/2022-03/EO4SD_condition_maps_ver2.5_ORANGE.pdf"
+                 target="_blank" rel="noopener noreferrer">ООН / EO4SD: карты состояния
+                пастбищ Кыргызстана (PDF)</a>
+              <span>Спутниковая оценка состояния пастбищ.</span>
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Ограничения</h2>
+          <ul class="limit-list">
+            <li>Данные о деградации пастбищ зависят от года, сезона и метода оценки. Часто
+              встречающаяся оценка «70%» — старая и не является точным современным
+              показателем для всех пастбищ страны.</li>
+            <li>Демонстрационные записи и примеры в калькуляторе придуманы для показа
+              интерфейса и не являются измерениями.</li>
+            <li>Модель компьютерного зрения не подключена; демо-отметки подготовлены
+              вручную.</li>
+            <li>Один сезон и несколько участков не дают окончательного вывода: нужны повторы,
+              погодные поправки и статистическая проверка.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    MVP для хакатона · Все данные хранятся локально в браузере · Выводы — после полевой
+    проверки
+  </footer>
+
+  <script src="js/format.js"></script>
+  <script src="js/illustration.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/observation-store.js"></script>
+  <script src="js/comparison-chart.js"></script>
+  <script src="js/comparison.js"></script>
+  <script src="js/vision-demo.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
